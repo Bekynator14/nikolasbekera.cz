@@ -359,6 +359,11 @@
   .plakat .titul .paticka b{color:var(--ink)}
   .t-bok a.text{text-decoration-color:var(--salvej)}
   .plakat .titul::after{content:"";position:absolute;right:0;bottom:0;width:44px;height:44px;background:var(--zelena);border-radius:44px 0 0 0}
+
+  /* Nic nesmí přečnívat do strany (mobil) */
+  html,body{overflow-x:clip;max-width:100%}
+  @supports not (overflow:clip){ body{overflow-x:hidden} }
+  @media (max-width:980px){ .klempir .za{left:0} .tesar .za{left:0;right:0} }
 </style>
 </head>
 <body>
