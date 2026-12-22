@@ -95,15 +95,16 @@
             mask:linear-gradient(#000 0 0) top/100% calc(100% - 28px) no-repeat,radial-gradient(circle at 50% 0,#000 27.5px,transparent 28px) left bottom/56px 28px repeat-x}
   .plakat .vzor{margin-bottom:-28px}
   .plakat .titul{padding:var(--s8) var(--okraj) var(--s8) var(--s8);display:flex;flex-direction:column;justify-content:center;max-width:760px}
-  .vzor{position:relative;overflow:hidden;background:var(--krem-2)}
-  .tasky{position:absolute;inset:0;display:grid;grid-template-columns:repeat(var(--cols),1fr);grid-auto-rows:var(--cell)}
-  .taska{position:relative;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
-  .taska i{position:absolute;inset:0;display:block;transform:rotate(calc(var(--r) * 90deg));transition:transform var(--spring-t) var(--spring-bounce)}
-  .taska i::before{content:"";position:absolute;inset:0;background:var(--c)}
-  .taska.p i::before{clip-path:circle(50% at 50% 100%)}
-  .taska.q i::before{clip-path:circle(100% at 0 100%)}
-  .taska i{opacity:0;scale:.9}
-  .vzor.ready .taska i{opacity:1;scale:1;transition:transform var(--spring-t) var(--spring-bounce),opacity .5s var(--ease-out) var(--d),scale .7s var(--ease-out) var(--d)}
+  .vzor{position:relative;overflow:hidden;background:var(--ink)}
+  /* Střecha z bobrovek: přesazené řady tašek se zaobleným spodkem, kladené od hřebene dolů */
+  .tasky{position:absolute;inset:0;z-index:0}
+  .rada{position:absolute;left:0;right:0;display:flex}
+  .taska{flex:none;position:relative;height:72px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .taska i{position:absolute;inset:0;display:block;background:var(--c);border-radius:0 0 28px 28px;box-shadow:0 6px 0 rgba(0,0,0,.14);transition:background-color .5s ease,transform var(--spring-t) var(--spring-bounce)}
+  .taska.hori i{background:var(--oranz);transition:background-color .12s ease,transform var(--spring-t) var(--spring-bounce)}
+  @media (hover:hover) and (pointer:fine){ .taska:hover i{transform:translateY(-6px)} }
+  .rada{opacity:0;translate:0 -24px}
+  .vzor.ready .rada{opacity:1;translate:0 0;transition:opacity .5s var(--ease-out) var(--d),translate .7s var(--spring-bounce) var(--d)}
 
   .titul h1{font-size:clamp(44px,6.4vw,104px);text-transform:uppercase;letter-spacing:.01em;line-height:.95}
   .titul h1 span{display:block}
@@ -320,12 +321,26 @@
   }
 
   @media (prefers-reduced-motion:reduce){
-    .taska i,.vzor.ready .taska i{transition:opacity .3s ease;scale:1}
+    .rada,.vzor.ready .rada{translate:none;transition:opacity .3s ease}
     .vstup,.rv{translate:none;transition:opacity .4s ease}
     .remeslo .za,.remeslo .foto img,.terc span,.galerie img,.galerie .ram{transition:none}
     .pas-tasek{animation:none}
     dialog{scale:1}
   }
+
+  /* ===== Varianta: tašky kolem dokola, text uprostřed na krémové ploše ===== */
+  .plakat{display:block!important;position:relative;min-height:0}
+  .plakat .vzor{position:absolute;inset:0;margin:0;height:auto!important;min-height:0!important}
+  .plakat .titul{position:absolute;z-index:4;background:var(--krem);max-width:none;padding:calc(28px + var(--s6)) var(--s6) var(--s6);align-items:center;text-align:center;justify-content:center;
+    -webkit-mask:radial-gradient(circle at 50% 0,transparent 28px,#000 28.5px) 0 0/56px 28px repeat-x,linear-gradient(#000 0 0) 0 28px/100% calc(100% - 28px) no-repeat;
+            mask:radial-gradient(circle at 50% 0,transparent 28px,#000 28.5px) 0 0/56px 28px repeat-x,linear-gradient(#000 0 0) 0 28px/100% calc(100% - 28px) no-repeat}
+  .plakat .titul h1{margin-inline:auto;max-width:none;font-size:clamp(40px,5.2vw,84px)}
+  .plakat .titul .paticka{margin-top:var(--s6)}
+  .plakat .titul .akce{margin-top:var(--s4)}
+  .plakat .titul .perex{margin-inline:auto}
+  .plakat .titul .akce{justify-content:center}
+  .plakat .titul .paticka{width:100%;max-width:640px;margin-inline:auto}
+  @media (max-width:700px){ .plakat .titul{padding:calc(28px + var(--s4)) var(--okraj) var(--s6)} .plakat .titul .paticka{text-align:left} }
 </style>
 </head>
 <body>
@@ -344,7 +359,7 @@
 
 <main id="obsah">
   <div class="plakat">
-    <div class="vzor" id="vzor" aria-hidden="true"><div class="tasky" id="tasky"></div></div>
+    <div class="vzor" id="vzor"><div class="tasky" id="tasky" aria-hidden="true"></div></div>
     <div class="titul">
       <h1 class="vstup" style="transition-delay:.15s"><span>Kompletní</span><span>realizace</span><span>střech</span></h1>
       <p class="perex vstup" style="transition-delay:.3s">Šikmé a rovné střechy, pergoly, altány a montáž střešních oken. Krov, krytinu i okapy uděláme sami.</p>
@@ -498,41 +513,71 @@
 </dialog>
 
 <script>
-  // Střecha z tašek: řady se pokládají od hřebene dolů, jako na stavbě
-  // Plakátový vzor přes celou levou půlku: půlkruhy jako tašky, pokládané od hřebene dolů
+  // Střecha z bobrovek: přesazené řady, pokládané od hřebene dolů
   const vzor = document.getElementById('vzor');
   const tasky = document.getElementById('tasky');
   const hash = (r, c) => { let h = (r * 73856093) ^ (c * 19349663); h = (h ^ (h >>> 13)) * 1274126177; return ((h ^ (h >>> 16)) >>> 0) / 4294967295; };
   function poloz() {
+    // Tašky mají stejnou šířku (56 px) a polohu jako obloučky na spodní hraně úvodu, takže spodní řada do nich přesně zapadne
     const w = vzor.clientWidth, h = vzor.clientHeight;
-    const cols = Math.max(4, Math.round(w / 120));
-    const cell = w / cols;
-    const rows = Math.ceil(h / cell);
-    vzor.style.setProperty('--cols', cols);
+    const cell = 56, krok = 34;
+    const cols = Math.ceil(w / cell) + 1;
+    const rows = Math.ceil(h / krok) + 2;
     vzor.style.setProperty('--cell', cell + 'px');
     tasky.textContent = '';
-    for (let r = 0; r < rows; r++) {
-      for (let c = 0; c < cols; c++) {
+    for (let k = 0; k < rows; k++) {
+      const rada = document.createElement('div');
+      rada.className = 'rada';
+      rada.style.bottom = (k * krok) + 'px';
+      rada.style.top = 'auto';
+      rada.style.zIndex = k + 1;
+      rada.style.marginLeft = (k % 2 ? -cell / 2 : 0) + 'px';
+      rada.style.setProperty('--d', ((rows - k) * 40) + 'ms');
+      for (let c = 0; c < cols + 1; c++) {
         const t = document.createElement('span');
-        t.className = 'taska p';
+        t.className = 'taska';
+        t.style.width = cell + 'px';
         const i = document.createElement('i');
-        const x = hash(r, c);
-        const barva = x < .11 ? 'var(--oranz)' : x < .15 ? 'var(--ink)' : ((r + c) % 2 ? 'var(--zelena)' : 'var(--salvej)');
-        i.style.setProperty('--r', (r * 3 + c + ((r + c) % 2) * 2) % 4);
+        const x = hash(k, c);
+        const barva = x < .03 ? 'var(--oranz)' : x < .3 ? 'var(--ink)' : x < .55 ? '#3A3E42' : x < .8 ? 'var(--zelena)' : '#33463A';
         i.style.setProperty('--c', barva);
-        i.style.setProperty('--d', (r * 60 + Math.abs(c - cols / 2) * 25) + 'ms');
         t.appendChild(i);
-        tasky.appendChild(t);
+        rada.appendChild(t);
       }
+      tasky.appendChild(rada);
     }
   }
+  // Krémová plocha s textem: šířka na celé tašky, horní hrana přesně pod spodky jedné řady tašek
+  const plakat = document.querySelector('.plakat');
+  const titul = plakat.querySelector('.titul');
+  function zarovnej() {
+    const W = plakat.clientWidth;
+    const mobil = W < 700;
+    // na mobilu přes celou šířku (tašky jen nahoře a dole), na počítači uprostřed na celé tašky
+    const sloupce = mobil ? Math.ceil(W / 56) : Math.max(8, Math.min(Math.floor(W / 56) - 4, 14));
+    const sirkaP = mobil ? W : sloupce * 56;
+    titul.style.width = sirkaP + 'px';
+    titul.style.left = mobil ? '0px' : Math.round((W - sirkaP) / 2 / 56) * 56 + 'px';
+    titul.style.bottom = 'auto'; titul.style.top = '0';
+    const vyskaP = titul.offsetHeight;
+    const okolo = mobil ? 110 : 120;
+    const H = Math.max(vyskaP + 2 * okolo, mobil ? 0 : window.innerHeight - 76);
+    plakat.style.height = (H + 28) + 'px';
+    // horní hrana = čára průměrů obloučků sudé řady (k * 34 + 28 od spodku)
+    let k = Math.round(((H + 28 + vyskaP) / 2 - 28) / 34);
+    if (k % 2) k += 1;
+    const hornaOdSpodu = k * 34 + 28;
+    titul.style.top = (H + 28 - hornaOdSpodu) + 'px';
+  }
+  zarovnej();
   poloz();
   let sirka = vzor.clientWidth;
-  new ResizeObserver(() => { if (Math.abs(vzor.clientWidth - sirka) > 40) { sirka = vzor.clientWidth; poloz(); } }).observe(vzor);
-  // Taška se otočí o čtvrt otáčky: myší najetím, na dotyk klepnutím
-  const otoc = el => { const i = el.firstChild; i.style.setProperty('--r', (+i.style.getPropertyValue('--r') || 0) + 1); };
+  addEventListener('resize', zarovnej);
+  new ResizeObserver(() => { if (Math.abs(vzor.clientWidth - sirka) > 20) { sirka = vzor.clientWidth; poloz(); } }).observe(vzor);
+  // Taška na dotek krátce zoranžoví, jako by se na ni opřelo slunce
+  const zahrej = t => { t.classList.add('hori'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('hori'), 900); };
   const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
-  tasky.addEventListener(fine ? 'pointerover' : 'pointerdown', e => { const t = e.target.closest('.taska'); if (t) otoc(t); });
+  tasky.addEventListener(fine ? 'pointerover' : 'pointerdown', e => { const t = e.target.closest('.taska'); if (t) zahrej(t); });
   requestAnimationFrame(() => requestAnimationFrame(() => { vzor.classList.add('ready'); document.querySelector('.plakat').classList.add('ready'); }));
 
   // Odhalení při scrollu s odstupem 60 ms
