@@ -95,12 +95,12 @@
             mask:linear-gradient(#000 0 0) top/100% calc(100% - 28px) no-repeat,radial-gradient(circle at 50% 0,#000 27.5px,transparent 28px) left bottom/56px 28px repeat-x}
   .plakat .vzor{margin-bottom:-28px}
   .plakat .titul{padding:var(--s8) var(--okraj) var(--s8) var(--s8);display:flex;flex-direction:column;justify-content:center;max-width:760px}
-  .vzor{position:relative;overflow:hidden;background:var(--ink)}
+  .vzor{position:relative;overflow:hidden;background:#A9472A}
   /* Střecha z bobrovek: přesazené řady tašek se zaobleným spodkem, kladené od hřebene dolů */
   .tasky{position:absolute;inset:0;z-index:0}
   .rada{position:absolute;left:0;right:0;display:flex}
   .taska{flex:none;position:relative;height:72px;cursor:pointer;-webkit-tap-highlight-color:transparent}
-  .taska i{position:absolute;inset:0;display:block;background:var(--c);border-radius:0 0 28px 28px;box-shadow:0 6px 0 rgba(0,0,0,.14);transition:background-color .5s ease,transform var(--spring-t) var(--spring-bounce)}
+  .taska i{position:absolute;inset:0;display:block;background:var(--c);border-radius:0 0 28px 28px;box-shadow:0 5px 0 rgba(70,22,8,.22);transition:background-color .5s ease,transform var(--spring-t) var(--spring-bounce)}
   .taska.hori i{background:var(--oranz);transition:background-color .12s ease,transform var(--spring-t) var(--spring-bounce)}
   @media (hover:hover) and (pointer:fine){ .taska:hover i{transform:translateY(-6px)} }
   .rada{opacity:0;translate:0 -24px}
@@ -334,13 +334,31 @@
   .plakat .titul{position:absolute;z-index:4;background:var(--krem);max-width:none;padding:calc(28px + var(--s6)) var(--s6) var(--s6);align-items:center;text-align:center;justify-content:center;
     -webkit-mask:radial-gradient(circle at 50% 0,transparent 28px,#000 28.5px) 0 0/56px 28px repeat-x,linear-gradient(#000 0 0) 0 28px/100% calc(100% - 28px) no-repeat;
             mask:radial-gradient(circle at 50% 0,transparent 28px,#000 28.5px) 0 0/56px 28px repeat-x,linear-gradient(#000 0 0) 0 28px/100% calc(100% - 28px) no-repeat}
-  .plakat .titul h1{margin-inline:auto;max-width:none;font-size:clamp(40px,5.2vw,84px)}
-  .plakat .titul .paticka{margin-top:var(--s6)}
-  .plakat .titul .akce{margin-top:var(--s4)}
-  .plakat .titul .perex{margin-inline:auto}
-  .plakat .titul .akce{justify-content:center}
-  .plakat .titul .paticka{width:100%;max-width:640px;margin-inline:auto}
+  .plakat .titul{text-align:left!important;align-items:stretch!important}
+  .t-hlava{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:var(--s6);align-items:end}
+  .plakat .titul h1{font-size:clamp(40px,5.4vw,88px);max-width:none;margin:0}
+  .t-bok{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s2);padding-bottom:6px}
+  .plakat .titul .perex{margin:0;font-size:clamp(17px,1.4vw,20px);max-width:26em}
+  .t-tel{font-size:clamp(34px,3.6vw,52px);font-weight:700;letter-spacing:-.01em;line-height:1;color:var(--oranz);text-decoration:none;margin-top:var(--s2);transition:color .2s ease,transform 120ms var(--ease-out)}
+  .t-tel:active{transform:scale(.98)}
+  @media (hover:hover) and (pointer:fine){ .t-tel:hover{color:var(--ink)} }
+  .t-bok a.text{font-weight:500;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;text-decoration-color:var(--oranz)}
+  .plakat .titul .paticka{width:100%;max-width:none;margin:var(--s6) 0 0}
+  @media (max-width:900px){ .t-hlava{grid-template-columns:1fr;gap:var(--s4)} }
   @media (max-width:700px){ .plakat .titul{padding:calc(28px + var(--s4)) var(--okraj) var(--s6)} .plakat .titul .paticka{text-align:left} }
+
+  /* Zelené doplňky v úvodu */
+  .t-tvary{display:flex;align-items:flex-end;gap:12px;margin-bottom:var(--s3)}
+  .t-tvary i{display:block}
+  .t-tvary .a{width:36px;height:18px;border-radius:36px 36px 0 0;background:var(--salvej)}
+  .t-tvary .b{width:28px;height:26px;background:var(--zelena);clip-path:polygon(50% 0,100% 100%,0 100%)}
+  .t-tvary .c{width:12px;height:12px;border-radius:50%;background:var(--oranz)}
+  .t-hlava > div:first-child{display:flex;flex-direction:column}
+  .plakat .titul .paticka{border-top-color:var(--zelena)}
+  .plakat .titul .paticka div{color:var(--zelena)}
+  .plakat .titul .paticka b{color:var(--ink)}
+  .t-bok a.text{text-decoration-color:var(--salvej)}
+  .plakat .titul::after{content:"";position:absolute;right:0;bottom:0;width:44px;height:44px;background:var(--zelena);border-radius:44px 0 0 0}
 </style>
 </head>
 <body>
@@ -361,11 +379,16 @@
   <div class="plakat">
     <div class="vzor" id="vzor"><div class="tasky" id="tasky" aria-hidden="true"></div></div>
     <div class="titul">
-      <h1 class="vstup" style="transition-delay:.15s"><span>Kompletní</span><span>realizace</span><span>střech</span></h1>
-      <p class="perex vstup" style="transition-delay:.3s">Šikmé a rovné střechy, pergoly, altány a montáž střešních oken. Krov, krytinu i okapy uděláme sami.</p>
-      <div class="akce vstup" style="transition-delay:.4s">
-        <a class="btn tel-btn" href="tel:+420723411510"><span class="ikona" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.6 3.5 9 6.9a1.5 1.5 0 0 1-.2 1.9L7.6 10a12 12 0 0 0 6.4 6.4l1.2-1.2a1.5 1.5 0 0 1 1.9-.2l3.4 2.4a1.5 1.5 0 0 1 .3 2.2l-1 1.2a3.5 3.5 0 0 1-3.6 1A18 18 0 0 1 2.2 8a3.5 3.5 0 0 1 1-3.6l1.2-1a1.5 1.5 0 0 1 2.2.1z"/></svg></span>Zavolat 723 411 510</a>
-        <a class="text" href="#prace">Hotové střechy</a>
+      <div class="t-hlava">
+        <div>
+        <div class="t-tvary vstup" style="transition-delay:.1s" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i></div>
+        <h1 class="vstup" style="transition-delay:.15s"><span>Kompletní</span><span>realizace</span><span>střech</span></h1>
+        </div>
+        <div class="t-bok">
+          <p class="perex vstup" style="transition-delay:.3s">Šikmé a rovné střechy, pergoly, altány a montáž střešních oken. Krov, krytinu i okapy uděláme sami.</p>
+          <a class="t-tel vstup" style="transition-delay:.4s" href="tel:+420723411510">723 411 510</a>
+          <a class="text vstup" style="transition-delay:.45s" href="#prace">Hotové střechy</a>
+        </div>
       </div>
       <div class="paticka vstup" style="transition-delay:.5s">
         <div><b>Od roku 2000</b>pokrývač, tesař, klempíř</div>
@@ -539,7 +562,7 @@
         t.style.width = cell + 'px';
         const i = document.createElement('i');
         const x = hash(k, c);
-        const barva = x < .03 ? 'var(--oranz)' : x < .3 ? 'var(--ink)' : x < .55 ? '#3A3E42' : x < .8 ? 'var(--zelena)' : '#33463A';
+        const barva = x < .035 ? 'var(--zelena)' : x < .055 ? 'var(--salvej)' : x < .11 ? 'var(--oranz)' : x < .17 ? '#8A3F24' : x < .4 ? '#B8532E' : x < .66 ? '#C96A3D' : x < .86 ? '#A9472A' : '#D7895C';
         i.style.setProperty('--c', barva);
         t.appendChild(i);
         rada.appendChild(t);
@@ -554,7 +577,7 @@
     const W = plakat.clientWidth;
     const mobil = W < 700;
     // na mobilu přes celou šířku (tašky jen nahoře a dole), na počítači uprostřed na celé tašky
-    const sloupce = mobil ? Math.ceil(W / 56) : Math.max(8, Math.min(Math.floor(W / 56) - 4, 14));
+    const sloupce = mobil ? Math.ceil(W / 56) : Math.max(8, Math.min(Math.floor(W / 56) - 2, 22));
     const sirkaP = mobil ? W : sloupce * 56;
     titul.style.width = sirkaP + 'px';
     titul.style.left = mobil ? '0px' : Math.round((W - sirkaP) / 2 / 56) * 56 + 'px';
