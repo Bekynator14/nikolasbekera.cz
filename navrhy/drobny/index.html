@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Kompletní realizace střech | Pokrývač, tesař, klempíř | Smidary</title>
+<meta name="description" content="Šikmé a rovné střechy, krovy, klempířina, pergoly, altány a montáž střešních oken. Smidary, Nový Bydžov a okolí. Tel. 723 411 510.">
+<meta property="og:title" content="Kompletní realizace střech">
+<meta property="og:description" content="Pokrývačství, tesařství, klempířství. Smidary, Nový Bydžov a okolí. Tel. 723 411 510.">
+<meta property="og:image" content="img/strecha-antracit.jpg">
+<meta name="theme-color" content="#EEE8DC">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23EEE8DC'/%3E%3Cpath d='M0 64A32 32 0 0 1 64 64z' fill='%233E5446'/%3E%3Ccircle cx='32' cy='20' r='12' fill='%23F26B1D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"RoofingContractor","name":"Kompletní realizace střech","image":"img/strecha-antracit.jpg","telephone":"+420723411510","email":"lada.drobny@seznam.cz","address":{"@type":"PostalAddress","streetAddress":"J. A. Komenského 343","addressLocality":"Smidary","postalCode":"503 53","addressCountry":"CZ"},"sameAs":["https://www.facebook.com/Kompletni.realizace.strech/","https://www.instagram.com/kompletni_realizace_strech/"]}
+</script>
+<style>
+  :root{
+    /* Plakát Bauhaus + jejich oranžová, sytější */
+    --krem:#EEE8DC;
+    --krem-2:#E3DACA;
+    --zelena:#3E5446;
+    --salvej:#6E8571;
+    --oranz:#F26B1D;
+    --oranz-d:#CF540B;
+    --ink:#1B1B1A;
+    --sedy:#5B5D58;
+
+    --font:'Jost', 'Futura', 'Century Gothic', system-ui, sans-serif;
+    --okraj:clamp(20px,4.5vw,64px);
+    --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s6:48px; --s8:64px; --s12:96px; --s16:128px;
+
+    /* Pružiny spočítané z Apple parametrů: odezva 0,4 s, tlumení 1,0 a 0,8 */
+    --spring:linear(0, .040, .131, .243, .358, .466, .562, .645, .715, .774, .821, .859, .890, .914, .934, .949, .960, .970, .977, .982, .986, .990, .992, .994, .995, .997, .997, .998, .999, .999, .999, .999, 1);
+    --spring-bounce:linear(0, .042, .141, .267, .399, .526, .639, .735, .813, .875, .922, .957, .981, .997, 1.007, 1.012, 1.015, 1.015, 1.014, 1.012, 1.010, 1.008, 1.007, 1.005, 1.004, 1.002, 1.002, 1.001, 1.001, 1, 1, 1, 1);
+    --spring-t:640ms;
+    --ease-out:cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-padding-top:96px}
+  body{font-family:var(--font);font-size:18px;line-height:1.6;color:var(--ink);background:var(--krem);-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-weight:700;line-height:1.02;text-wrap:balance}
+  p{text-wrap:pretty}
+  a{color:inherit}
+  img{display:block;width:100%;height:100%;object-fit:cover}
+  :focus-visible{outline:3px solid var(--oranz);outline-offset:3px}
+  .skip{position:absolute;left:var(--s2);top:-80px;background:var(--ink);color:var(--krem);padding:var(--s1) var(--s2);z-index:50}
+  .skip:focus{top:var(--s2)}
+  .wrap{padding-inline:var(--okraj);max-width:1440px;margin:0 auto}
+
+  /* Geometrické odrážky: každé řemeslo má svůj tvar */
+  .tvar{display:inline-block;width:14px;height:14px;flex:none;vertical-align:-1px}
+  .tvar.pul{height:7px;border-radius:14px 14px 0 0;vertical-align:2px}
+  .tvar.troj{clip-path:polygon(50% 0,100% 100%,0 100%)}
+  .tvar.ctvrt{border-radius:14px 0 0 0}
+  .tvar.kruh{border-radius:50%}
+  .tvar.ctv{border-radius:0}
+
+  /* Tlačítko: zpětná vazba hned na stisk */
+  .btn{display:inline-flex;align-items:center;gap:12px;background:var(--oranz);color:#fff;text-decoration:none;font-weight:500;font-size:19px;line-height:1;padding:18px 26px 18px 20px;border-radius:999px;transition:background-color .2s ease, transform 120ms var(--ease-out)}
+  .btn .tvar{background:#fff}
+  .btn:active{transform:scale(.97)}
+  @media (hover:hover) and (pointer:fine){ .btn:hover{background:var(--oranz-d)} }
+  .btn.tel-btn{padding:7px 26px 7px 7px;gap:14px}
+  .btn .ikona{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none;transition:transform var(--spring-t) var(--spring-bounce)}
+  .btn .ikona svg{width:20px;height:20px;fill:var(--oranz)}
+  @media (hover:hover) and (pointer:fine){ .btn.tel-btn:hover .ikona{transform:rotate(-14deg) scale(1.06)} }
+  .nav .btn.tel-btn{padding:5px 20px 5px 5px;gap:12px;font-size:17px}
+  .nav .btn .ikona{width:36px;height:36px}
+  .nav .btn .ikona svg{width:17px;height:17px}
+  .btn.tmavy{background:var(--ink)}
+  @media (hover:hover) and (pointer:fine){ .btn.tmavy:hover{background:var(--zelena)} }
+
+  /* ============ Navigace: průsvitná vrstva, obsah jede pod ní ============ */
+  .nav{position:sticky;top:0;z-index:30;background:rgba(238,232,220,.72);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%)}
+  .nav .wrap{display:flex;justify-content:space-between;align-items:center;height:76px}
+  .znak{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:500;font-size:16px;line-height:1.15}
+  .znak{display:block;line-height:0}
+  .znak .logo-nav{display:block;height:52px;width:auto}
+  .nav ul{list-style:none;display:flex;align-items:center;gap:var(--s4);font-size:16px}
+  .nav ul a{text-decoration:none;display:inline-flex;align-items:center;gap:10px}
+  .nav ul a .tvar{transform:scale(0);transition:transform 300ms var(--spring-bounce)}
+  @media (hover:hover) and (pointer:fine){ .nav ul a:hover .tvar{transform:scale(1)} }
+  .nav::after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:12px;background:linear-gradient(rgba(238,232,220,.6),transparent);pointer-events:none}
+  @media (prefers-reduced-transparency:reduce){ .nav{background:var(--krem);backdrop-filter:none} }
+
+  /* ============ Úvod jako plakát ============ */
+  .plakat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:calc(100svh - 76px);min-height:max(640px,calc(100svh - 76px))}
+  /* Spodní hrana úvodu je sama z půlkruhů: vzor i pozadí končí obloučky */
+  .plakat{position:relative;z-index:2;background:var(--krem);margin-bottom:-28px;padding-bottom:28px;
+    -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 28px) no-repeat,radial-gradient(circle at 50% 0,#000 27.5px,transparent 28px) left bottom/56px 28px repeat-x;
+            mask:linear-gradient(#000 0 0) top/100% calc(100% - 28px) no-repeat,radial-gradient(circle at 50% 0,#000 27.5px,transparent 28px) left bottom/56px 28px repeat-x}
+  .plakat .vzor{margin-bottom:-28px}
+  .plakat .titul{padding:var(--s8) var(--okraj) var(--s8) var(--s8);display:flex;flex-direction:column;justify-content:center;max-width:760px}
+  .vzor{position:relative;overflow:hidden;background:var(--krem-2)}
+  .tasky{position:absolute;inset:0;display:grid;grid-template-columns:repeat(var(--cols),1fr);grid-auto-rows:var(--cell)}
+  .taska{position:relative;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .taska i{position:absolute;inset:0;display:block;transform:rotate(calc(var(--r) * 90deg));transition:transform var(--spring-t) var(--spring-bounce)}
+  .taska i::before{content:"";position:absolute;inset:0;background:var(--c)}
+  .taska.p i::before{clip-path:circle(50% at 50% 100%)}
+  .taska.q i::before{clip-path:circle(100% at 0 100%)}
+  .taska i{opacity:0;scale:.9}
+  .vzor.ready .taska i{opacity:1;scale:1;transition:transform var(--spring-t) var(--spring-bounce),opacity .5s var(--ease-out) var(--d),scale .7s var(--ease-out) var(--d)}
+
+  .titul h1{font-size:clamp(44px,6.4vw,104px);text-transform:uppercase;letter-spacing:.01em;line-height:.95}
+  .titul h1 span{display:block}
+  .titul .perex{font-size:clamp(18px,1.6vw,21px);color:var(--sedy);max-width:30em;margin-top:var(--s4)}
+  .titul .akce{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s3);align-items:center;margin-top:var(--s6)}
+  .titul .akce a.text{font-weight:500;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;text-decoration-color:var(--oranz)}
+  .paticka{display:flex;justify-content:space-between;align-items:end;gap:var(--s3);margin-top:var(--s8);padding-top:var(--s3);border-top:3px solid var(--ink);text-transform:uppercase;letter-spacing:.12em;font-weight:500;font-size:14px}
+  .paticka b{display:block;font-size:clamp(22px,2.4vw,32px);letter-spacing:.08em;line-height:1.1}
+  .paticka a{text-decoration:none}
+  .vstup{opacity:0;translate:0 24px;transition:opacity .8s var(--ease-out),translate .8s var(--ease-out)}
+  .ready .vstup,.vstup.in{opacity:1;translate:0 0}
+
+  /* Okraj z tašek: barva sekce nad visí do další sekce */
+  .okraj{height:28px;background:radial-gradient(circle at 50% 0,var(--c) 27.5px,transparent 28px) 0 0/56px 28px repeat-x;margin-bottom:-28px;position:relative;z-index:2}
+
+  /* ============ Co děláme ============ */
+  section{padding-block:var(--s16)}
+  .nadpis{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s4);align-items:end;margin-bottom:var(--s8)}
+  .nadpis h2{font-size:clamp(40px,5.4vw,80px);letter-spacing:-.01em}
+  .nadpis p{font-size:20px;color:var(--sedy);max-width:30em}
+
+  .remesla{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s6)}
+  .remeslo{display:flex;flex-direction:column}
+  .remeslo .okno{position:relative;aspect-ratio:4/5;margin-bottom:var(--s8)}
+  .remeslo .foto{position:absolute;inset:0;overflow:hidden;z-index:1}
+  .remeslo .foto img{transition:transform 900ms var(--ease-out)}
+  .remeslo .za{position:absolute;display:block;z-index:0;transition:transform var(--spring-t) var(--spring-bounce)}
+  /* Pokrývač: spodní okraj z tašek, oranžová plocha posunutá dozadu */
+  .pokryvac .foto{-webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 22px) no-repeat,radial-gradient(circle at 50% 0,#000 21.5px,transparent 22px) left bottom/44px 22px repeat-x;mask:linear-gradient(#000 0 0) top/100% calc(100% - 22px) no-repeat,radial-gradient(circle at 50% 0,#000 21.5px,transparent 22px) left bottom/44px 22px repeat-x}
+  .pokryvac .za{inset:var(--s3) calc(-1 * var(--s3)) calc(-1 * var(--s3)) var(--s3);background:var(--oranz)}
+  /* Tesař: fotka ve tvaru štítu, za ní zelený trojúhelník */
+  .tesar .foto{clip-path:polygon(50% 0,100% 34%,100.0% 100%,90.0% 93%,80.0% 100%,70.0% 93%,60.0% 100%,50.0% 93%,40.0% 100%,30.0% 93%,20.0% 100%,10.0% 93%,0.0% 100%,0 34%)}
+  .tesar .okno::after{content:"";position:absolute;left:18%;bottom:calc(-1 * var(--s4));width:64%;height:42%;background:var(--salvej);z-index:0;transition:transform var(--spring-t) var(--spring-bounce)}
+  .tesar .za{left:-6%;right:-6%;top:-5%;height:70%;background:var(--zelena);clip-path:polygon(50% 0,100% 62%,0 62%)}
+  /* Klempíř: zaoblený roh jako profil okapu, černý čtvrtkruh */
+  .klempir .foto{border-top-right-radius:50% 40%}
+  .klempir .foto img{object-position:30% 75%}
+  .klempir .za{width:40%;aspect-ratio:1;left:calc(-1 * var(--s3));bottom:calc(-1 * var(--s6));background:var(--ink);border-radius:100% 0 0 0;z-index:2}
+  @media (hover:hover) and (pointer:fine){
+    .remeslo:hover .foto img{transform:scale(1.05)}
+    .pokryvac:hover .za{transform:translate(6px,6px)}
+    .tesar:hover .za{transform:translateY(-10px)}
+    .tesar:hover .okno::after{transform:translateY(6px)}
+    .klempir:hover .za{transform:rotate(-90deg)}
+  }
+  .remeslo h3{display:flex;align-items:center;gap:14px;font-size:34px;letter-spacing:-.01em}
+  .remeslo h3 .tvar{width:18px;height:18px}
+  .remeslo h3 .tvar.pul{height:9px;border-radius:18px 18px 0 0}
+  .remeslo h3 .tvar.ctvrt{border-radius:18px 0 0 0}
+  .remeslo .popis{color:var(--sedy);margin-top:var(--s1);max-width:26em;min-height:1.6em}
+  .remeslo .radky{list-style:none;margin-top:var(--s3);border-top:2px solid var(--ink)}
+  .remeslo .radky li{padding-block:14px;border-bottom:1px solid rgba(27,27,26,.14);font-size:19px;font-weight:500}
+  .remeslo .radky small{display:block;font-size:15px;font-weight:400;color:var(--sedy);margin-top:2px}
+
+
+  /* ============ Naše práce: tmavě zelená ============ */
+  .prace{background:var(--zelena);color:var(--krem)}
+  .prace .nadpis p{color:#C9D0C4}
+  .galerie{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--s2)}
+  .galerie figure{position:relative}
+  .galerie .g1{grid-column:1/8}
+  .galerie .g2{grid-column:8/13}
+  .galerie .g3{grid-column:1/5}
+  .galerie .g4{grid-column:5/13}
+  .galerie .g5{grid-column:1/7}
+  .galerie .g6{grid-column:7/13}
+  .galerie button{all:unset;display:block;width:100%;cursor:zoom-in}
+  .galerie button:focus-visible{outline:3px solid var(--oranz);outline-offset:4px}
+  .galerie .ram{height:clamp(240px,34vw,500px);overflow:hidden;background:#33463A;transition:border-radius var(--spring-t) var(--spring)}
+  .galerie .g1 .ram{border-top-left-radius:clamp(80px,14vw,220px)}
+  .galerie .g2 .ram{border-top-right-radius:50% 40%}
+  .galerie .g3 .ram{border-bottom-left-radius:clamp(60px,10vw,160px)}
+  .galerie .g4 .ram{border-top-right-radius:clamp(80px,12vw,200px)}
+  .galerie .g5 .ram{border-bottom-right-radius:clamp(80px,12vw,200px)}
+  .galerie .g6 .ram{border-top-left-radius:50% 40%}
+  .galerie img{transition:transform 900ms var(--ease-out)}
+  @media (hover:hover) and (pointer:fine){ .galerie button:hover img{transform:scale(1.04)} }
+  .galerie figcaption{display:flex;align-items:center;gap:12px;margin-top:12px;font-size:16px;color:#D9DED4}
+  .galerie figcaption .tvar{background:var(--oranz)}
+  .dalsi{margin-top:var(--s8);display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);align-items:center;font-size:18px}
+  .dalsi a{font-weight:500;text-decoration-color:var(--oranz);text-decoration-thickness:2px;text-underline-offset:6px}
+
+  dialog{border:0;padding:0;background:transparent;max-width:min(92vw,1000px);max-height:92vh;margin:auto;opacity:0;scale:.96;transition:opacity .2s var(--ease-out),scale .3s var(--spring),overlay .3s allow-discrete,display .3s allow-discrete}
+  dialog[open]{opacity:1;scale:1}
+  @starting-style{dialog[open]{opacity:0;scale:.96}}
+  dialog::backdrop{background:rgba(27,27,26,.9)}
+  dialog img{width:auto;height:auto;max-width:100%;max-height:84vh;object-fit:contain}
+  dialog p{color:var(--krem);font-size:16px;margin-top:12px;display:flex;justify-content:space-between;gap:var(--s2)}
+  dialog button{background:none;border:0;color:var(--oranz);font:inherit;font-weight:500;cursor:pointer}
+
+  /* ============ Hledáme kolegy: oranžová s černou ============ */
+  .kolegove{background:var(--oranz);color:var(--ink);position:relative;overflow:hidden}
+  .kolegove .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:var(--s8);align-items:center}
+  .kolegove h2{font-size:clamp(48px,6.4vw,104px);letter-spacing:-.02em;line-height:.95;max-width:9ch}
+  .k-perex{font-size:20px;max-width:28em;margin-top:var(--s4);color:rgba(27,27,26,.78)}
+  .obory{list-style:none;display:flex;flex-wrap:wrap;gap:12px;margin-top:var(--s6)}
+  .obory li{display:inline-flex;align-items:center;gap:12px;background:var(--ink);color:var(--krem);padding:12px 22px 12px 16px;border-radius:999px;font-weight:500;font-size:18px;transition:transform var(--spring-t) var(--spring-bounce)}
+  @media (hover:hover) and (pointer:fine){ .obory li:hover{transform:translateY(-3px)} }
+  .k-karta{background:var(--ink);color:var(--krem);padding:var(--s6);border-top-right-radius:clamp(80px,10vw,160px);position:relative}
+  .k-karta::before{content:"";position:absolute;left:var(--s6);top:0;width:56px;height:28px;background:var(--oranz);border-radius:0 0 56px 56px}
+  .k-karta dl{display:grid;gap:0;margin-top:var(--s3)}
+  .k-karta dl > div{padding-block:var(--s3);border-bottom:1px solid rgba(238,232,220,.14)}
+  .k-karta dl > div:last-child{border-bottom:0;padding-bottom:0}
+  .k-karta dl > div:first-child{padding-top:var(--s2)}
+  .k-karta dt{font-size:14px;letter-spacing:.06em;color:#9FA19A;margin-bottom:6px}
+  .k-karta dd{font-size:21px;line-height:1.4}
+  .k-karta dd a{color:var(--krem);text-decoration-color:var(--oranz);text-decoration-thickness:2px;text-underline-offset:5px}
+  .k-karta .btn{margin-top:var(--s4)}
+  .dek{position:absolute;display:block;background:var(--ink)}
+  .dek.d1{left:-60px;bottom:-60px;width:180px;height:180px;border-radius:50%}
+  .dek.d2{right:8%;top:var(--s6);width:40px;height:40px;clip-path:polygon(50% 0,100% 100%,0 100%)}
+  .dek.d3{right:calc(8% + 56px);top:calc(var(--s6) + 12px);width:28px;height:14px;border-radius:28px 28px 0 0;bottom:auto}
+
+  /* ============ Kontakt: jen text a pár malých tvarů ============ */
+  .vyzva{text-align:center;display:flex;flex-direction:column;align-items:center}
+  .vyzva .tvary{display:flex;align-items:flex-end;gap:14px;margin-bottom:var(--s4)}
+  .vyzva .tvary i{display:block;width:28px;height:28px;transition:transform var(--spring-t) var(--spring-bounce)}
+  .vyzva .t1{height:14px!important;border-radius:28px 28px 0 0;background:var(--oranz)}
+  .vyzva .t2{background:var(--zelena);clip-path:polygon(50% 0,100% 100%,0 100%)}
+  .vyzva .t3{background:var(--salvej);border-radius:28px 0 0 0}
+  .vyzva .t4{background:var(--ink);border-radius:50%;width:14px!important;height:14px!important}
+  .vyzva .tvary.in i:nth-child(odd){transform:translateY(-4px)}
+  .vyzva h2{font-size:clamp(36px,4.6vw,68px);letter-spacing:-.015em;max-width:14ch}
+  .vyzva > p{font-size:20px;color:var(--sedy);margin-top:var(--s2)}
+  .vyzva .tel{display:inline-block;margin-top:var(--s4);font-size:clamp(44px,6vw,88px);font-weight:700;letter-spacing:-.01em;line-height:1;text-decoration:none;color:var(--oranz);transition:color .2s ease,transform 120ms var(--ease-out)}
+  .vyzva .tel:active{transform:scale(.98)}
+  @media (hover:hover) and (pointer:fine){ .vyzva .tel:hover{color:var(--ink)} }
+  .vyzva ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s1) var(--s4);margin-top:var(--s4);font-size:18px}
+  .vyzva ul li{display:flex;align-items:center;gap:var(--s4)}
+  .vyzva ul li + li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--oranz);margin-left:calc(-1 * var(--s4) + 13px);margin-right:-13px}
+  .vyzva ul a{text-decoration-color:rgba(27,27,26,.3);text-underline-offset:5px}
+  @media (hover:hover) and (pointer:fine){ .vyzva ul a:hover{text-decoration-color:var(--oranz)} }
+
+
+  /* ============ Od roku 2000: časová osa z rejstříku ============ */
+  .osa{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:3px solid var(--ink)}
+  .osa li{padding:var(--s4) var(--s4) 0 0;position:relative}
+  .osa li + li{padding-left:var(--s4);border-left:1px solid rgba(27,27,26,.15)}
+  .osa .rok{display:flex;align-items:center;gap:var(--s2);font-size:clamp(48px,6vw,96px);font-weight:700;line-height:1;letter-spacing:-.02em}
+  .osa .rok .tvar{width:28px;height:28px}
+  .osa .rok .tvar.pul{height:14px;border-radius:28px 28px 0 0}
+  .osa .rok .tvar.ctvrt{border-radius:28px 0 0 0}
+  .osa h3{font-size:22px;margin-top:var(--s3)}
+  .osa p{color:var(--sedy);margin-top:var(--s1)}
+
+  /* ============ Údaje ============ */
+  .udaje{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2);margin-top:var(--s12)}
+  .udaj{background:#F6F2EA;padding:var(--s4)}
+  .udaj h3{display:flex;align-items:center;gap:12px;font-size:20px;margin-bottom:var(--s2)}
+  .udaj p{font-size:17px;line-height:1.65}
+  .udaj a{text-decoration-color:var(--oranz);text-underline-offset:4px}
+  .udaj .male{color:var(--sedy);font-size:15px;margin-top:var(--s2)}
+
+  .kontakt .udaje-wrap{display:block}
+
+  /* ============ Patička ============ */
+  footer{background:var(--ink);color:#B9BAB3;font-size:16px;position:relative}
+  footer .okraj{margin-bottom:0}
+  .pata{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:var(--s6);padding-block:var(--s12) var(--s8)}
+  .pata-znacka .pata-logo{width:220px;height:auto;display:block;margin-left:-14px}
+  .pata-znacka p{margin-top:var(--s3);max-width:26em;color:#9FA19A}
+  .pata-sloupec{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+  .pata-sloupec h3{display:flex;align-items:center;gap:12px;color:var(--krem);font-size:15px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;margin-bottom:var(--s1)}
+  .pata-sloupec a{color:var(--krem);text-decoration:none;background:linear-gradient(var(--oranz),var(--oranz)) 0 100%/0 2px no-repeat;transition:background-size .3s var(--ease-out),color .2s ease}
+  @media (hover:hover) and (pointer:fine){ .pata-sloupec a:hover{background-size:100% 2px} }
+  .pata-sloupec b{color:var(--krem);font-weight:500}
+  .pata-sloupec .tlumene{font-size:14px;color:#7E807A}
+  .pata-tel{font-size:28px;font-weight:700;color:var(--oranz)!important;letter-spacing:-.01em;line-height:1.1}
+  .soc{display:flex;gap:var(--s3);margin-top:var(--s1)}
+  .pas-tasek{height:40px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%2240%22%20viewBox%3D%220%200%20320%2040%22%3E%3Cpath%20d%3D%22M0%2020.0a20.0%2020.0%200%200%201%2040%200z%22%20fill%3D%22%23F26B1D%22/%3E%3Cpath%20d%3D%22M40%2020.0a20.0%2020.0%200%200%200%2040%200z%22%20fill%3D%22%236E8571%22/%3E%3Cpath%20d%3D%22M80%2020.0a20.0%2020.0%200%200%201%2040%200z%22%20fill%3D%22%233E5446%22/%3E%3Cpath%20d%3D%22M120%2020.0a20.0%2020.0%200%200%200%2040%200z%22%20fill%3D%22%23EEE8DC%22/%3E%3Cpath%20d%3D%22M160%2020.0a20.0%2020.0%200%200%201%2040%200z%22%20fill%3D%22%236E8571%22/%3E%3Cpath%20d%3D%22M200%2020.0a20.0%2020.0%200%200%200%2040%200z%22%20fill%3D%22%233E5446%22/%3E%3Cpath%20d%3D%22M240%2020.0a20.0%2020.0%200%200%200%2040%200z%22%20fill%3D%22%23F26B1D%22/%3E%3Cpath%20d%3D%22M280%2020.0a20.0%2020.0%200%200%201%2040%200z%22%20fill%3D%22%23EEE8DC%22/%3E%3C/svg%3E") 0 0/320px 40px repeat-x;animation:pas-tasek 40s linear infinite}
+  @keyframes pas-tasek{to{background-position:320px 0}}
+  .pata-spodek{display:flex;justify-content:space-between;align-items:center;gap:var(--s2);flex-wrap:wrap;padding-block:var(--s3);font-size:14px;color:#8A8C85}
+  .nahoru{display:inline-flex;align-items:center;gap:10px;color:var(--krem);text-decoration:none}
+  .nahoru .tvar{transition:transform var(--spring-t) var(--spring-bounce)}
+  @media (hover:hover) and (pointer:fine){ .nahoru:hover .tvar{transform:translateY(-4px)} }
+
+  /* Odhalení při scrollu */
+  .rv{opacity:0;translate:0 32px;transition:opacity .8s var(--ease-out),translate .8s var(--ease-out)}
+  .rv.in{opacity:1;translate:0 0}
+
+  .volat{display:none}
+
+  @media (max-width:980px){
+    .nav ul{display:none}
+    .nav .wrap{justify-content:center}
+    .plakat,.kontakt .wrap,.kolegove .wrap{grid-template-columns:1fr}
+    .plakat{min-height:0}
+    .vzor{height:62vw;min-height:280px}
+    .plakat .titul{padding:var(--s6) var(--okraj) var(--s8)}
+    .nadpis{grid-template-columns:1fr}
+    .remesla{grid-template-columns:1fr;gap:var(--s12)}
+    .remeslo .okno{aspect-ratio:4/3;margin-right:var(--s3);margin-bottom:var(--s6)}
+    .galerie .g1,.galerie .g2,.galerie .g3,.galerie .g4,.galerie .g5,.galerie .g6{grid-column:1/-1}
+    .galerie .ram{height:clamp(240px,72vw,520px)}
+    .osa,.udaje{grid-template-columns:1fr}
+    .osa li,.osa li + li{padding:var(--s4) 0;border-left:0;border-bottom:1px solid rgba(27,27,26,.15)}
+    .pata{grid-template-columns:1fr 1fr;gap:var(--s6) var(--s4)}
+    .pata-znacka{grid-column:1/-1}
+    section{padding-block:var(--s12)}
+  }
+  @media (max-width:560px){
+    body{font-size:17px}
+    .znak .logo-nav{height:44px}
+    .paticka div{text-align:left!important}
+    .remeslo h3{font-size:30px}
+    .paticka{flex-direction:column;align-items:start}
+    section{padding-block:var(--s8)}
+    .k-karta{padding:var(--s4)}
+    .k-karta::before{left:var(--s4)}
+    .dek{display:none}
+    .volat{display:flex;justify-content:center;position:fixed;left:var(--s2);right:var(--s2);bottom:var(--s2);z-index:20;box-shadow:0 12px 32px rgba(27,27,26,.3)}
+    .pata{grid-template-columns:1fr}
+    .pata-spodek{padding-bottom:var(--s12)}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    .taska i,.vzor.ready .taska i{transition:opacity .3s ease;scale:1}
+    .vstup,.rv{translate:none;transition:opacity .4s ease}
+    .remeslo .za,.remeslo .foto img,.terc span,.galerie img,.galerie .ram{transition:none}
+    .pas-tasek{animation:none}
+    dialog{scale:1}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#obsah">Přeskočit na obsah</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="znak" href="#" aria-label="Kompletní realizace střech, úvod"><svg class="logo-nav" viewBox="118 222 540 300" aria-hidden="true"><path fill-rule="evenodd" fill="#3E5446" d="M287.0 331.0C287.0 326.3 287.1 326.1 290.2 325.2C292.0 324.8 324.7 316.5 362.8 307.0L432.0 289.6L432.0 274.3C432.0 259.7 431.9 259.0 430.0 259.0C428.2 259.0 428.0 258.3 428.0 253.5L428.0 248.0L447.0 248.0L466.0 248.0L466.0 253.5C466.0 258.7 465.9 259.0 463.5 259.0L461.0 259.0L461.0 270.5C461.0 276.8 461.3 282.0 461.6 282.0C461.9 282.0 467.5 280.6 474.0 279.0C480.5 277.4 486.4 276.0 486.9 276.0C487.7 276.0 488.0 285.6 488.0 306.0L488.0 336.0L387.5 336.0L287.0 336.0L287.0 331.0ZM332.5 307.6C329.7 303.4 332.3 300.6 341.2 298.0C351.3 295.1 351.0 295.2 351.0 293.7C351.0 292.9 348.3 289.8 345.0 286.7C341.4 283.3 339.0 280.2 339.0 279.0C339.0 271.7 351.6 255.5 359.5 252.4C365.6 250.1 368.4 251.7 372.6 259.9C376.2 267.0 380.5 271.9 385.6 274.6C387.5 275.6 389.0 277.1 389.0 277.9C389.0 279.1 389.3 279.1 390.2 278.2C391.1 277.3 390.9 276.6 389.6 275.1C387.2 272.4 388.4 270.9 392.6 271.3C396.1 271.7 397.5 272.5 397.5 274.0C397.5 274.5 398.3 275.5 399.3 276.2C400.8 277.3 400.9 277.8 399.7 279.4C398.5 281.0 398.0 281.1 396.1 280.0C394.1 279.0 393.6 279.1 392.4 280.9C390.6 283.4 386.5 282.9 380.5 279.5C372.8 275.0 370.9 271.9 368.5 259.8C367.8 256.2 364.8 254.5 361.9 256.1C359.9 257.1 359.8 257.8 360.3 264.6C360.7 269.0 360.6 272.1 360.0 272.5C358.3 273.5 358.9 274.8 360.8 274.3C362.0 274.0 363.0 274.7 363.7 276.3C364.3 277.7 366.3 280.4 368.0 282.3L371.1 285.9L368.9 288.9C367.0 291.6 366.8 292.2 368.0 294.9C370.2 300.4 368.0 302.2 354.3 306.0C347.8 307.8 340.6 309.5 338.4 309.7C334.7 310.2 334.0 309.9 332.5 307.6ZM381.1 292.6C380.2 291.6 380.2 291.0 381.0 290.5C382.7 289.5 384.7 291.7 383.4 293.0C382.6 293.8 381.9 293.6 381.1 292.6ZM380.1 288.9C371.9 286.5 365.7 280.1 362.6 270.7C360.5 264.5 360.5 257.4 362.5 256.6C364.9 255.7 367.0 257.0 367.5 259.9C370.0 272.8 372.4 277.0 379.4 280.5C382.2 281.9 385.4 283.0 386.7 283.0C389.8 283.0 391.5 286.4 389.4 288.4C387.7 290.2 385.1 290.3 380.1 288.9ZM375.7 256.4C370.1 253.4 369.3 245.4 374.2 240.8C377.1 238.1 378.0 237.8 381.9 238.3C389.7 239.2 393.3 246.3 389.3 253.0C386.5 257.9 381.0 259.3 375.7 256.4Z"/><path fill-rule="evenodd" fill="#1B1B1A" d="M362.4 515.1C352.4 512.6 346.2 501.6 348.9 491.3C352.0 479.7 364.9 473.9 375.6 479.1C379.6 481.0 384.0 486.2 384.0 488.9C384.0 491.2 380.4 489.8 378.5 486.7C375.9 482.7 372.6 481.0 367.0 481.0C360.8 481.0 356.4 483.9 353.8 489.6C348.7 501.3 358.2 513.9 370.4 511.6C374.1 510.9 380.0 505.9 380.0 503.3C380.0 501.7 383.1 501.9 383.7 503.6C384.3 505.3 379.8 511.2 376.5 513.1C372.8 515.2 366.5 516.1 362.4 515.1ZM448.0 515.0C444.1 514.1 438.7 508.7 439.2 506.3C439.7 503.5 441.8 503.8 443.4 506.8C445.3 510.5 449.9 512.4 454.5 511.6C458.2 510.9 460.0 508.6 460.0 504.6C460.0 501.3 456.1 498.4 450.4 497.5C444.1 496.6 439.8 492.6 439.8 487.8C439.8 481.0 444.2 477.0 451.7 477.0C458.1 477.0 466.5 483.8 462.9 486.1C460.8 487.4 460.2 487.2 459.5 485.0C458.0 480.1 449.0 479.2 445.2 483.5C441.0 488.4 443.8 492.2 452.8 494.1C460.3 495.6 464.0 499.3 464.0 505.0C464.0 508.3 463.4 509.8 461.1 512.1C459.5 513.7 457.3 515.0 456.2 515.0C455.1 515.0 453.6 515.2 452.8 515.4C452.1 515.6 449.9 515.4 448.0 515.0ZM588.4 515.1C586.7 514.7 584.0 513.5 582.4 512.6C571.4 506.1 571.3 487.5 582.1 480.3C586.7 477.2 594.2 476.2 599.3 477.9C603.4 479.3 609.0 485.1 609.0 488.0C609.0 491.1 606.4 490.3 604.1 486.6C601.4 482.3 597.3 480.6 590.9 481.2C582.4 482.1 577.2 489.2 578.3 498.6C579.6 510.9 594.0 516.2 602.5 507.7C604.3 505.9 605.9 503.9 606.1 503.1C606.5 502.1 607.1 502.0 608.2 502.6C609.8 503.4 609.8 503.8 608.3 506.9C605.3 513.1 596.0 516.9 588.4 515.1ZM125.0 495.9L125.0 476.8L134.4 477.2C145.0 477.6 148.3 479.1 150.6 484.5C152.7 489.7 150.7 494.9 145.4 497.6L141.3 499.6L143.8 503.1C145.2 505.0 147.6 508.2 149.2 510.2C152.5 514.6 152.6 515.0 150.0 515.0C148.7 515.0 146.1 512.5 142.5 507.5C137.2 500.4 136.7 500.0 133.0 500.0L129.0 500.0L129.0 507.5C129.0 514.3 128.8 515.0 127.0 515.0C125.1 515.0 125.0 514.3 125.0 495.9ZM161.2 496.2L161.5 477.5L173.2 477.2C184.5 476.9 185.0 477.0 185.0 479.0C185.0 480.9 184.4 481.0 175.0 481.0L165.0 481.0L165.0 487.5L165.0 494.0L174.0 494.0C182.3 494.0 183.0 494.1 183.0 496.0C183.0 497.9 182.3 498.0 174.0 498.0L165.0 498.0L165.0 505.0L165.0 512.0L175.0 512.0C183.2 512.0 185.0 512.3 185.0 513.5C185.0 514.8 183.0 515.0 173.0 515.0L161.0 515.0L161.2 496.2ZM191.3 511.8C192.1 510.0 195.7 501.4 199.5 492.8C208.3 472.1 208.5 472.1 216.2 490.2C219.3 497.5 223.0 506.1 224.4 509.2C226.9 514.8 226.9 515.0 225.0 515.0C223.6 515.0 222.3 513.6 220.7 510.2L218.5 505.5L208.3 505.2L198.1 504.9L195.9 510.0C194.4 513.5 193.2 515.0 191.9 515.0C190.1 515.0 190.1 514.8 191.3 511.8ZM234.0 496.0C234.0 477.7 234.1 477.0 236.0 477.0C237.9 477.0 238.0 477.7 238.0 494.5L238.0 512.0L247.0 512.0C254.3 512.0 256.0 512.3 256.0 513.5C256.0 514.7 254.1 515.0 245.0 515.0L234.0 515.0L234.0 496.0ZM264.0 514.2C264.0 513.8 263.8 506.1 263.5 497.2C262.9 480.0 263.2 477.0 265.6 477.0C266.8 477.0 267.0 480.2 267.0 496.0C267.0 512.2 266.8 515.0 265.5 515.0C264.7 515.0 264.0 514.7 264.0 514.2ZM276.0 513.2C276.0 512.3 280.5 505.4 286.0 498.0C291.5 490.6 296.5 483.7 297.0 482.8C298.0 481.1 297.3 481.0 287.5 481.0C277.7 481.0 277.0 480.9 277.0 479.0C277.0 477.1 277.7 477.0 290.0 477.0C302.3 477.0 303.0 477.1 303.0 479.0C303.0 480.1 298.1 487.6 292.0 495.7C286.0 503.8 281.0 510.8 281.0 511.2C281.0 511.7 285.9 512.0 292.0 512.0C301.1 512.0 303.0 512.3 303.0 513.5C303.0 514.8 300.8 515.0 289.5 515.0C277.3 515.0 276.0 514.8 276.0 513.2ZM308.3 511.8C320.9 481.8 323.3 477.0 325.4 477.0C327.3 477.0 328.4 478.7 332.2 487.8C334.7 493.7 338.4 502.2 340.4 506.8C343.7 514.6 343.8 515.0 341.9 515.0C340.4 515.0 339.3 513.7 337.7 510.0L335.6 504.9L325.9 505.1C320.6 505.2 315.8 505.5 315.3 505.9C314.9 506.2 313.6 508.4 312.6 510.8C311.3 513.6 310.1 515.0 308.8 515.0C307.1 515.0 307.1 514.7 308.3 511.8ZM393.0 496.0L393.0 476.9L404.7 477.2C415.0 477.5 416.5 477.7 416.8 479.2C417.1 480.8 416.1 481.0 407.1 481.0L397.0 481.0L397.0 487.5L397.0 494.0L406.0 494.0C414.3 494.0 415.0 494.1 415.0 496.0C415.0 497.9 414.3 498.0 406.0 498.0L397.0 498.0L397.0 505.0L397.0 512.0L407.0 512.0C415.2 512.0 417.0 512.3 417.0 513.5C417.0 514.8 415.0 515.0 405.0 515.0L393.0 515.0L393.0 496.0ZM482.0 498.0L482.0 481.0L476.0 481.0C470.7 481.0 470.0 480.8 470.0 479.0C470.0 477.1 470.7 477.0 484.5 477.0C498.3 477.0 499.0 477.1 499.0 479.0C499.0 480.8 498.3 481.0 492.5 481.0L486.0 481.0L486.0 498.0C486.0 514.3 485.9 515.0 484.0 515.0C482.1 515.0 482.0 514.3 482.0 498.0ZM507.0 495.9L507.0 476.7L516.3 477.2C526.4 477.7 529.8 479.1 531.8 483.6C534.5 489.4 531.9 495.9 525.8 498.4C523.0 499.6 522.9 499.7 524.8 502.1C525.8 503.4 528.3 506.9 530.4 509.8C534.1 514.9 534.1 515.0 531.7 515.0C529.8 515.0 528.1 513.3 523.9 507.5C518.8 500.3 518.4 500.0 514.5 500.0L510.5 500.0L510.8 507.5C511.1 514.5 511.0 515.0 509.1 515.0C507.0 515.0 507.0 514.6 507.0 495.9ZM543.0 496.0L543.0 476.9L554.8 477.2C564.4 477.4 566.5 477.8 566.5 479.0C566.5 480.2 564.6 480.6 556.8 480.8L547.0 481.1L547.0 487.5L547.0 494.0L556.0 494.0C564.3 494.0 565.0 494.1 565.0 496.0C565.0 497.9 564.3 498.0 556.0 498.0L547.0 498.0L547.0 505.0L547.0 512.0L557.0 512.0C565.2 512.0 567.0 512.3 567.0 513.5C567.0 514.8 565.0 515.0 555.0 515.0L543.0 515.0L543.0 496.0ZM618.6 496.3C618.6 479.5 618.8 477.5 620.3 477.2C622.2 476.8 622.2 476.8 622.0 486.8L621.9 494.0L632.9 494.0L644.0 494.0L644.0 485.5C644.0 477.7 644.2 477.0 646.0 477.0C647.9 477.0 648.0 477.7 648.0 496.0C648.0 514.3 647.9 515.0 646.0 515.0C644.2 515.0 644.0 514.3 644.0 506.5L644.0 498.0L633.0 498.0L622.0 498.0L622.0 506.5C622.0 513.9 621.8 515.0 620.2 515.0C618.6 515.0 618.5 513.5 618.6 496.3ZM216.7 500.6C213.6 492.5 208.5 482.1 207.9 482.7C207.0 483.7 200.0 500.1 200.0 501.2C200.0 501.6 203.9 502.0 208.6 502.0C215.4 502.0 217.1 501.7 216.7 500.6ZM333.7 500.8C328.5 488.0 325.6 482.0 325.0 482.7C324.1 483.7 317.0 500.0 317.0 501.2C317.0 501.6 320.9 502.0 325.6 502.0C332.1 502.0 334.1 501.7 333.7 500.8ZM143.3 495.1C146.5 493.8 148.4 489.2 147.1 485.7C145.8 482.3 142.5 481.0 134.9 481.0L129.0 481.0L129.0 488.5L129.0 496.0L134.9 496.0C138.2 496.0 142.0 495.6 143.3 495.1ZM526.5 493.5C529.9 490.2 529.8 485.8 526.4 483.1C524.3 481.5 522.3 481.0 517.4 481.0L511.0 481.0L511.0 488.5L511.0 496.0L517.5 496.0C523.2 496.0 524.4 495.7 526.5 493.5ZM515.7 470.8C511.9 465.6 511.7 465.0 513.7 465.0C514.7 465.0 516.5 466.4 517.6 468.1L519.8 471.2L522.1 468.1C524.6 464.7 528.9 463.6 527.1 466.8C525.4 469.8 521.0 474.0 519.5 474.0C518.7 474.0 517.0 472.5 515.7 470.8ZM125.0 417.9L125.0 385.9L128.2 386.2L131.5 386.5L131.8 400.3L132.1 414.1L146.7 400.1C160.3 386.9 161.6 386.0 165.2 386.0C167.3 386.0 169.0 386.2 169.0 386.4C169.0 386.6 162.1 393.5 153.8 401.8L138.5 416.9L155.0 433.5L171.5 450.0L166.9 450.0C162.4 450.0 162.4 449.9 147.5 434.9L132.5 419.8L132.2 434.9L131.9 450.0L128.5 450.0L125.0 450.0L125.0 417.9ZM200.0 449.1C186.5 444.7 179.0 434.8 178.2 420.3C177.6 409.7 180.2 402.0 186.7 395.4C193.3 388.6 198.6 386.5 209.5 386.5C219.9 386.5 225.7 388.7 232.0 395.0C238.4 401.4 240.5 407.1 240.5 418.0C240.5 429.0 238.4 434.6 231.9 441.1C225.7 447.3 220.8 449.3 211.0 449.7C206.3 449.8 201.4 449.6 200.0 449.1ZM257.0 417.9L257.0 385.9L261.6 386.2L266.1 386.5L277.7 413.2C284.1 427.9 289.6 439.7 290.0 439.5C290.3 439.3 295.8 427.1 302.1 412.5L313.5 385.9L318.0 386.2L322.5 386.5L322.8 418.2L323.0 450.0L319.5 450.0L316.0 450.0L316.0 423.2L316.0 396.5L312.1 405.0C310.0 409.7 304.8 421.7 300.4 431.8C292.6 449.9 292.5 450.1 289.6 449.8C286.7 449.5 286.2 448.5 275.1 423.0L263.5 396.5L263.2 423.3L263.0 450.0L260.0 450.0L257.0 450.0L257.0 417.9ZM343.2 418.2L343.5 386.5L356.5 386.6C363.8 386.6 371.1 387.2 373.2 387.9C383.7 391.4 388.8 402.5 384.5 412.7C380.8 421.5 375.4 424.2 360.2 424.8L349.0 425.3L349.0 437.6L349.0 450.0L346.0 450.0L343.0 450.0L343.2 418.2ZM400.0 417.9L400.0 385.9L403.2 386.2L406.5 386.5L406.8 415.2L407.0 444.0L422.0 444.0L437.0 444.0L437.0 447.0L437.0 450.0L418.5 450.0L400.0 450.0L400.0 417.9ZM449.5 448.7C449.2 448.0 449.1 433.8 449.2 417.0L449.5 386.5L469.2 386.2L489.0 386.0L489.0 389.0L489.0 392.0L472.8 392.2L456.5 392.5L456.2 403.8L455.9 415.1L469.2 415.0C487.4 414.8 486.0 414.5 486.0 418.0L486.0 421.0L471.0 421.0L456.0 421.0L456.0 432.5L456.0 444.0L472.5 444.0L489.0 444.0L489.0 447.0L489.0 450.0L469.5 450.0C454.7 450.0 449.8 449.7 449.5 448.7ZM519.9 424.8C519.8 410.9 519.7 398.0 519.6 396.1L519.5 392.8L509.0 392.6L498.5 392.5L498.5 389.5L498.5 386.5L522.8 386.2L547.1 386.0L546.8 389.2L546.5 392.5L536.2 392.5L526.0 392.5L526.0 421.2L526.0 450.0L523.0 450.0L520.0 450.0L519.9 424.8ZM560.0 418.1L560.0 386.0L563.8 386.0C567.5 386.0 567.9 386.3 573.3 394.2C576.4 398.8 584.7 410.8 591.9 420.9L605.0 439.3L605.2 412.9L605.5 386.5L608.5 386.5L611.5 386.5L611.8 418.2L612.0 450.0L608.3 450.0C604.5 450.0 604.5 450.0 590.8 430.2C583.2 419.4 574.8 407.4 572.0 403.6L567.0 396.6L566.8 423.1L566.5 449.5L563.2 449.8L560.0 450.1L560.0 418.1ZM631.8 419.8C631.6 403.1 631.7 388.7 631.9 387.8C632.1 386.6 633.2 386.0 635.1 386.0L638.0 386.0L638.0 418.0L638.0 450.0L635.0 450.0L632.1 450.0L631.8 419.8ZM220.8 441.4C229.5 437.1 234.2 428.9 234.2 418.4C234.3 402.5 222.2 390.9 207.0 392.3C200.5 392.9 196.9 394.5 192.1 399.0C185.3 405.5 182.7 417.6 186.0 427.4C187.6 432.5 194.4 439.8 199.5 442.1C205.6 444.9 214.4 444.6 220.8 441.4ZM371.7 417.1C376.6 414.8 379.0 410.9 379.0 405.0C379.0 396.0 374.0 393.0 359.0 393.0L349.0 393.0L349.0 406.0L349.0 419.0L358.2 419.0C365.2 419.0 368.6 418.5 371.7 417.1ZM632.6 380.3C632.4 380.0 634.0 377.0 636.2 373.4C640.0 367.3 640.4 367.0 644.2 367.0L648.1 367.0L643.3 373.2C640.7 376.7 638.5 379.6 638.4 379.8C638.1 380.4 633.1 380.8 632.6 380.3Z"/></svg></a>
+    <ul>
+      <li><a href="#remesla"><i class="tvar pul" style="background:var(--oranz)"></i>Co děláme</a></li>
+      <li><a href="#prace"><i class="tvar troj" style="background:var(--zelena)"></i>Naše práce</a></li>
+      <li><a href="#kontakt"><i class="tvar ctvrt" style="background:var(--salvej)"></i>Kontakt</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="obsah">
+  <div class="plakat">
+    <div class="vzor" id="vzor" aria-hidden="true"><div class="tasky" id="tasky"></div></div>
+    <div class="titul">
+      <h1 class="vstup" style="transition-delay:.15s"><span>Kompletní</span><span>realizace</span><span>střech</span></h1>
+      <p class="perex vstup" style="transition-delay:.3s">Šikmé a rovné střechy, pergoly, altány a montáž střešních oken. Krov, krytinu i okapy uděláme sami.</p>
+      <div class="akce vstup" style="transition-delay:.4s">
+        <a class="btn tel-btn" href="tel:+420723411510"><span class="ikona" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.6 3.5 9 6.9a1.5 1.5 0 0 1-.2 1.9L7.6 10a12 12 0 0 0 6.4 6.4l1.2-1.2a1.5 1.5 0 0 1 1.9-.2l3.4 2.4a1.5 1.5 0 0 1 .3 2.2l-1 1.2a3.5 3.5 0 0 1-3.6 1A18 18 0 0 1 2.2 8a3.5 3.5 0 0 1 1-3.6l1.2-1a1.5 1.5 0 0 1 2.2.1z"/></svg></span>Zavolat 723 411 510</a>
+        <a class="text" href="#prace">Hotové střechy</a>
+      </div>
+      <div class="paticka vstup" style="transition-delay:.5s">
+        <div><b>Od roku 2000</b>pokrývač, tesař, klempíř</div>
+        <div style="text-align:right"><b>Smidary</b>a široké okolí</div>
+      </div>
+    </div>
+  </div>
+
+  <section id="remesla" style="background:#E9E2D4">
+    <div class="wrap">
+      <div class="nadpis rv">
+        <h2>Co děláme</h2>
+        <p>Celou střechu od krovu po okap, nebo jen tu část, která dosloužila. Šikmé i rovné, z materiálu, který vám sedí.</p>
+      </div>
+      <div class="remesla">
+        <article class="remeslo pokryvac rv">
+          <div class="okno"><i class="za" aria-hidden="true"></i><div class="foto"><img src="img/hreben-detail.jpg" alt="Červená taška a hřeben, detail z realizace" loading="lazy"></div></div>
+          <h3><i class="tvar pul" style="background:var(--oranz)"></i>Pokrývač</h3>
+          <p class="popis">Krytina, pod kterou je doma sucho.</p>
+          <ul class="radky"><li>šikmé střechy<small>tašky, šindel, plech, cembrit, břidlice</small></li><li>rovné střechy<small>plech, lepenka, fólie</small></li></ul>
+        </article>
+        <article class="remeslo tesar rv">
+          <div class="okno"><i class="za" aria-hidden="true"></i><div class="foto"><img src="img/krov.jpg" alt="Nový dřevěný krov v podkroví" loading="lazy"></div></div>
+          <h3><i class="tvar troj" style="background:var(--zelena)"></i>Tesař</h3>
+          <p class="popis">Dřevo, na kterém celá střecha stojí.</p>
+          <ul class="radky"><li>krovy<small>dřevěná konstrukce střechy</small></li><li>pergoly a altány<small>na zahradu i k domu</small></li><li>střešní okna<small>montáž</small></li></ul>
+        </article>
+        <article class="remeslo klempir rv">
+          <div class="okno"><i class="za" aria-hidden="true"></i><div class="foto"><img src="img/strecha-dve-okna.jpg" alt="Pozinkované okapy a svody na rodinném domě" loading="lazy"></div></div>
+          <h3><i class="tvar ctvrt" style="background:var(--salvej)"></i>Klempíř</h3>
+          <p class="popis">Aby voda ze střechy tekla tam, kam má.</p>
+          <ul class="radky"><li>okapy a svody<small>odvod vody ze střechy</small></li><li>oplechování<small>plechové detaily střechy</small></li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+
+  <div class="okraj" style="--c:#E9E2D4" aria-hidden="true"></div>
+  <section class="prace" id="prace">
+    <div class="wrap">
+      <div class="nadpis rv">
+        <h2>Naše práce</h2>
+        <p>Pár střech z poslední doby. Klepnutím fotku zvětšíte.</p>
+      </div>
+      <div class="galerie">
+        <figure class="g1 rv"><button type="button" aria-label="Zvětšit fotku: antracitová taška se střešním oknem"><div class="ram"><img src="img/strecha-antracit.jpg" alt="Antracitová taška se střešním oknem a pozinkovaným okapem" loading="lazy" style="object-position:50% 45%"></div></button><figcaption><i class="tvar pul"></i>Antracitová taška, střešní okno</figcaption></figure>
+        <figure class="g2 rv"><button type="button" aria-label="Zvětšit fotku: hřeben z červených tašek"><div class="ram"><img src="img/hreben-detail.jpg" alt="Hřeben z červených tašek, detail" loading="lazy"></div></button><figcaption><i class="tvar pul"></i>Hřeben, červená taška</figcaption></figure>
+        <figure class="g3 rv"><button type="button" aria-label="Zvětšit fotku: nový krov"><div class="ram"><img src="img/krov.jpg" alt="Nový dřevěný krov v podkroví" loading="lazy"></div></button><figcaption><i class="tvar troj"></i>Nový krov</figcaption></figure>
+        <figure class="g4 rv"><button type="button" aria-label="Zvětšit fotku: krytina na roubené stodole"><div class="ram"><img src="img/stodola.jpg" alt="Nová plechová krytina na roubené stodole" loading="lazy" style="object-position:50% 40%"></div></button><figcaption><i class="tvar ctvrt"></i>Nová krytina na roubené stodole</figcaption></figure>
+        <figure class="g5 rv"><button type="button" aria-label="Zvětšit fotku: červená taška se střešním oknem"><div class="ram"><img src="img/strecha-cervena-okno.jpg" alt="Červená taška se střešním oknem" loading="lazy"></div></button><figcaption><i class="tvar pul"></i>Střešní okno v červené tašce</figcaption></figure>
+        <figure class="g6 rv"><button type="button" aria-label="Zvětšit fotku: novostavba s hnědou taškou"><div class="ram"><img src="img/dum-u-lesa.jpg" alt="Hnědá taška na novostavbě u lesa" loading="lazy"></div></button><figcaption><i class="tvar pul"></i>Novostavba, hnědá taška</figcaption></figure>
+      </div>
+      <p class="dalsi rv">Další střechy a proměny před a po:
+        <a href="https://www.instagram.com/kompletni_realizace_strech/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.facebook.com/Kompletni.realizace.strech/" target="_blank" rel="noopener">Facebook</a></p>
+    </div>
+  </section>
+
+  <div class="okraj" style="--c:var(--zelena)" aria-hidden="true"></div>
+  <section class="kolegove" id="kolegove">
+    <i class="dek d1" aria-hidden="true"></i><i class="dek d2" aria-hidden="true"></i><i class="dek d3" aria-hidden="true"></i>
+    <div class="wrap">
+      <div class="k-text rv">
+        <h2>Hledáme nové kolegy</h2>
+        <p class="k-perex">Baví vás práce na střeše a chcete se učit od lidí, kteří to dělají přes dvacet let? Ozvěte se.</p>
+        <ul class="obory" aria-label="Obory">
+          <li><i class="tvar pul" style="background:var(--oranz)"></i>Pokrývač</li>
+          <li><i class="tvar troj" style="background:var(--salvej)"></i>Tesař</li>
+          <li><i class="tvar ctvrt" style="background:var(--krem)"></i>Klempíř</li>
+        </ul>
+      </div>
+      <div class="k-karta rv">
+        <dl>
+          <div><dt>Požadujeme</dt><dd>zručnost, spolehlivost, ochotu a chuť učit se novým věcem</dd></div>
+          <div><dt>Místo výkonu práce</dt><dd>Nový Bydžov a okolí</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <div class="okraj" style="--c:var(--oranz)" aria-hidden="true"></div>
+  <section class="kontakt" id="kontakt">
+    <div class="wrap vyzva">
+      <div class="tvary rv" aria-hidden="true"><i class="t1"></i><i class="t2"></i><i class="t3"></i><i class="t4"></i></div>
+      <h2 class="rv">Potřebujete novou střechu?</h2>
+      <p class="rv">Zavolejte, přijedeme se podívat a domluvíme se.</p>
+      <a class="tel rv" href="tel:+420723411510">723 411 510</a>
+      <ul class="rv">
+        <li><a href="mailto:lada.drobny@seznam.cz">lada.drobny@seznam.cz</a></li>
+        <li><a href="mailto:filip.strechy@gmail.com">filip.strechy@gmail.com</a></li>
+        <li><a href="https://maps.google.com/?q=J.+A.+Komensk%C3%A9ho+343,+503+53+Smidary" target="_blank" rel="noopener">J. A. Komenského 343, Smidary</a></li>
+      </ul>
+    </div>
+    <div class="wrap udaje-wrap">
+      <div class="udaje">
+        <div class="udaj rv"><h3><i class="tvar pul" style="background:var(--oranz)"></i>Ladislav Drobný</h3><p>IČO 65722370<br>J. A. Komenského 343<br>503 53 Smidary</p><p class="male">Pokrývačství, tesařství, klempířství</p></div>
+        <div class="udaj rv"><h3><i class="tvar troj" style="background:var(--zelena)"></i>Filip Drobný</h3><p>IČO 02055821<br>J. A. Komenského 343<br>503 53 Smidary</p><p class="male">Pokrývačství, tesařství, klempířství</p></div>
+        <div class="udaj rv"><h3><i class="tvar ctvrt" style="background:var(--salvej)"></i>Kde pracujeme</h3><p>Smidary, Nový Bydžov a široké okolí.<br>Když nevíte, jestli k vám jezdíme, zavolejte.</p><p class="male">Fotky z realizací: <a href="https://www.instagram.com/kompletni_realizace_strech/" target="_blank" rel="noopener">Instagram</a>, <a href="https://www.facebook.com/Kompletni.realizace.strech/" target="_blank" rel="noopener">Facebook</a></p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="okraj" style="--c:var(--krem)" aria-hidden="true"></div>
+  <div class="wrap pata">
+    <div class="pata-znacka">
+      <svg class="pata-logo" viewBox="100 80 563 600" role="img" aria-label="Logo Kompletní realizace střech"><path fill-rule="evenodd" fill="#F26B1D" d="M595.0 181.5C577.7 175.8 548.0 166.1 529.0 160.0C510.0 153.9 470.3 141.0 440.6 131.4L386.7 113.9L380.1 116.0C371.7 118.7 317.1 136.4 293.5 144.0C266.3 152.9 150.7 190.2 149.0 190.7C147.7 191.1 147.7 191.0 149.0 190.2C150.3 189.3 166.2 183.2 241.5 154.5C251.9 150.5 274.7 141.9 292.0 135.2C309.3 128.6 336.0 118.4 351.3 112.6C366.5 106.8 380.7 101.3 382.7 100.5L386.4 98.9L412.4 108.9C426.8 114.4 453.4 124.6 471.5 131.5C489.6 138.5 510.8 146.5 518.5 149.5C549.4 161.3 593.4 178.1 609.0 184.0C625.0 190.1 629.6 192.0 627.5 191.9C627.0 191.8 612.3 187.2 595.0 181.5Z"/><path fill-rule="evenodd" fill="#F26B1D" d="M333.0 625.4C304.7 612.0 275.4 598.2 268.0 594.7C260.6 591.2 230.8 577.2 201.8 563.5C172.8 549.8 149.1 538.5 149.3 538.4C149.5 538.2 154.5 540.1 160.6 542.6C170.3 546.7 189.7 554.7 221.0 567.5C226.8 569.9 257.4 582.5 289.0 595.5C320.6 608.6 350.1 620.7 354.5 622.5C358.9 624.3 367.9 628.0 374.6 630.7L386.7 635.7L469.1 599.3C514.4 579.3 558.0 560.1 566.0 556.5C574.0 553.0 590.8 545.6 603.4 540.1C616.0 534.5 626.5 530.0 626.9 530.0C628.4 530.2 387.8 650.0 386.2 649.9C385.3 649.8 361.3 638.8 333.0 625.4Z"/><path fill-rule="evenodd" fill="#6E8571" d="M287.0 331.0C287.0 326.3 287.1 326.1 290.2 325.2C292.0 324.8 324.7 316.5 362.8 307.0L432.0 289.6L432.0 274.3C432.0 259.7 431.9 259.0 430.0 259.0C428.2 259.0 428.0 258.3 428.0 253.5L428.0 248.0L447.0 248.0L466.0 248.0L466.0 253.5C466.0 258.7 465.9 259.0 463.5 259.0L461.0 259.0L461.0 270.5C461.0 276.8 461.3 282.0 461.6 282.0C461.9 282.0 467.5 280.6 474.0 279.0C480.5 277.4 486.4 276.0 486.9 276.0C487.7 276.0 488.0 285.6 488.0 306.0L488.0 336.0L387.5 336.0L287.0 336.0L287.0 331.0ZM332.5 307.6C329.7 303.4 332.3 300.6 341.2 298.0C351.3 295.1 351.0 295.2 351.0 293.7C351.0 292.9 348.3 289.8 345.0 286.7C341.4 283.3 339.0 280.2 339.0 279.0C339.0 271.7 351.6 255.5 359.5 252.4C365.6 250.1 368.4 251.7 372.6 259.9C376.2 267.0 380.5 271.9 385.6 274.6C387.5 275.6 389.0 277.1 389.0 277.9C389.0 279.1 389.3 279.1 390.2 278.2C391.1 277.3 390.9 276.6 389.6 275.1C387.2 272.4 388.4 270.9 392.6 271.3C396.1 271.7 397.5 272.5 397.5 274.0C397.5 274.5 398.3 275.5 399.3 276.2C400.8 277.3 400.9 277.8 399.7 279.4C398.5 281.0 398.0 281.1 396.1 280.0C394.1 279.0 393.6 279.1 392.4 280.9C390.6 283.4 386.5 282.9 380.5 279.5C372.8 275.0 370.9 271.9 368.5 259.8C367.8 256.2 364.8 254.5 361.9 256.1C359.9 257.1 359.8 257.8 360.3 264.6C360.7 269.0 360.6 272.1 360.0 272.5C358.3 273.5 358.9 274.8 360.8 274.3C362.0 274.0 363.0 274.7 363.7 276.3C364.3 277.7 366.3 280.4 368.0 282.3L371.1 285.9L368.9 288.9C367.0 291.6 366.8 292.2 368.0 294.9C370.2 300.4 368.0 302.2 354.3 306.0C347.8 307.8 340.6 309.5 338.4 309.7C334.7 310.2 334.0 309.9 332.5 307.6ZM381.1 292.6C380.2 291.6 380.2 291.0 381.0 290.5C382.7 289.5 384.7 291.7 383.4 293.0C382.6 293.8 381.9 293.6 381.1 292.6ZM380.1 288.9C371.9 286.5 365.7 280.1 362.6 270.7C360.5 264.5 360.5 257.4 362.5 256.6C364.9 255.7 367.0 257.0 367.5 259.9C370.0 272.8 372.4 277.0 379.4 280.5C382.2 281.9 385.4 283.0 386.7 283.0C389.8 283.0 391.5 286.4 389.4 288.4C387.7 290.2 385.1 290.3 380.1 288.9ZM375.7 256.4C370.1 253.4 369.3 245.4 374.2 240.8C377.1 238.1 378.0 237.8 381.9 238.3C389.7 239.2 393.3 246.3 389.3 253.0C386.5 257.9 381.0 259.3 375.7 256.4Z"/><path fill-rule="evenodd" fill="#EEE8DC" d="M362.4 515.1C352.4 512.6 346.2 501.6 348.9 491.3C352.0 479.7 364.9 473.9 375.6 479.1C379.6 481.0 384.0 486.2 384.0 488.9C384.0 491.2 380.4 489.8 378.5 486.7C375.9 482.7 372.6 481.0 367.0 481.0C360.8 481.0 356.4 483.9 353.8 489.6C348.7 501.3 358.2 513.9 370.4 511.6C374.1 510.9 380.0 505.9 380.0 503.3C380.0 501.7 383.1 501.9 383.7 503.6C384.3 505.3 379.8 511.2 376.5 513.1C372.8 515.2 366.5 516.1 362.4 515.1ZM448.0 515.0C444.1 514.1 438.7 508.7 439.2 506.3C439.7 503.5 441.8 503.8 443.4 506.8C445.3 510.5 449.9 512.4 454.5 511.6C458.2 510.9 460.0 508.6 460.0 504.6C460.0 501.3 456.1 498.4 450.4 497.5C444.1 496.6 439.8 492.6 439.8 487.8C439.8 481.0 444.2 477.0 451.7 477.0C458.1 477.0 466.5 483.8 462.9 486.1C460.8 487.4 460.2 487.2 459.5 485.0C458.0 480.1 449.0 479.2 445.2 483.5C441.0 488.4 443.8 492.2 452.8 494.1C460.3 495.6 464.0 499.3 464.0 505.0C464.0 508.3 463.4 509.8 461.1 512.1C459.5 513.7 457.3 515.0 456.2 515.0C455.1 515.0 453.6 515.2 452.8 515.4C452.1 515.6 449.9 515.4 448.0 515.0ZM588.4 515.1C586.7 514.7 584.0 513.5 582.4 512.6C571.4 506.1 571.3 487.5 582.1 480.3C586.7 477.2 594.2 476.2 599.3 477.9C603.4 479.3 609.0 485.1 609.0 488.0C609.0 491.1 606.4 490.3 604.1 486.6C601.4 482.3 597.3 480.6 590.9 481.2C582.4 482.1 577.2 489.2 578.3 498.6C579.6 510.9 594.0 516.2 602.5 507.7C604.3 505.9 605.9 503.9 606.1 503.1C606.5 502.1 607.1 502.0 608.2 502.6C609.8 503.4 609.8 503.8 608.3 506.9C605.3 513.1 596.0 516.9 588.4 515.1ZM125.0 495.9L125.0 476.8L134.4 477.2C145.0 477.6 148.3 479.1 150.6 484.5C152.7 489.7 150.7 494.9 145.4 497.6L141.3 499.6L143.8 503.1C145.2 505.0 147.6 508.2 149.2 510.2C152.5 514.6 152.6 515.0 150.0 515.0C148.7 515.0 146.1 512.5 142.5 507.5C137.2 500.4 136.7 500.0 133.0 500.0L129.0 500.0L129.0 507.5C129.0 514.3 128.8 515.0 127.0 515.0C125.1 515.0 125.0 514.3 125.0 495.9ZM161.2 496.2L161.5 477.5L173.2 477.2C184.5 476.9 185.0 477.0 185.0 479.0C185.0 480.9 184.4 481.0 175.0 481.0L165.0 481.0L165.0 487.5L165.0 494.0L174.0 494.0C182.3 494.0 183.0 494.1 183.0 496.0C183.0 497.9 182.3 498.0 174.0 498.0L165.0 498.0L165.0 505.0L165.0 512.0L175.0 512.0C183.2 512.0 185.0 512.3 185.0 513.5C185.0 514.8 183.0 515.0 173.0 515.0L161.0 515.0L161.2 496.2ZM191.3 511.8C192.1 510.0 195.7 501.4 199.5 492.8C208.3 472.1 208.5 472.1 216.2 490.2C219.3 497.5 223.0 506.1 224.4 509.2C226.9 514.8 226.9 515.0 225.0 515.0C223.6 515.0 222.3 513.6 220.7 510.2L218.5 505.5L208.3 505.2L198.1 504.9L195.9 510.0C194.4 513.5 193.2 515.0 191.9 515.0C190.1 515.0 190.1 514.8 191.3 511.8ZM234.0 496.0C234.0 477.7 234.1 477.0 236.0 477.0C237.9 477.0 238.0 477.7 238.0 494.5L238.0 512.0L247.0 512.0C254.3 512.0 256.0 512.3 256.0 513.5C256.0 514.7 254.1 515.0 245.0 515.0L234.0 515.0L234.0 496.0ZM264.0 514.2C264.0 513.8 263.8 506.1 263.5 497.2C262.9 480.0 263.2 477.0 265.6 477.0C266.8 477.0 267.0 480.2 267.0 496.0C267.0 512.2 266.8 515.0 265.5 515.0C264.7 515.0 264.0 514.7 264.0 514.2ZM276.0 513.2C276.0 512.3 280.5 505.4 286.0 498.0C291.5 490.6 296.5 483.7 297.0 482.8C298.0 481.1 297.3 481.0 287.5 481.0C277.7 481.0 277.0 480.9 277.0 479.0C277.0 477.1 277.7 477.0 290.0 477.0C302.3 477.0 303.0 477.1 303.0 479.0C303.0 480.1 298.1 487.6 292.0 495.7C286.0 503.8 281.0 510.8 281.0 511.2C281.0 511.7 285.9 512.0 292.0 512.0C301.1 512.0 303.0 512.3 303.0 513.5C303.0 514.8 300.8 515.0 289.5 515.0C277.3 515.0 276.0 514.8 276.0 513.2ZM308.3 511.8C320.9 481.8 323.3 477.0 325.4 477.0C327.3 477.0 328.4 478.7 332.2 487.8C334.7 493.7 338.4 502.2 340.4 506.8C343.7 514.6 343.8 515.0 341.9 515.0C340.4 515.0 339.3 513.7 337.7 510.0L335.6 504.9L325.9 505.1C320.6 505.2 315.8 505.5 315.3 505.9C314.9 506.2 313.6 508.4 312.6 510.8C311.3 513.6 310.1 515.0 308.8 515.0C307.1 515.0 307.1 514.7 308.3 511.8ZM393.0 496.0L393.0 476.9L404.7 477.2C415.0 477.5 416.5 477.7 416.8 479.2C417.1 480.8 416.1 481.0 407.1 481.0L397.0 481.0L397.0 487.5L397.0 494.0L406.0 494.0C414.3 494.0 415.0 494.1 415.0 496.0C415.0 497.9 414.3 498.0 406.0 498.0L397.0 498.0L397.0 505.0L397.0 512.0L407.0 512.0C415.2 512.0 417.0 512.3 417.0 513.5C417.0 514.8 415.0 515.0 405.0 515.0L393.0 515.0L393.0 496.0ZM482.0 498.0L482.0 481.0L476.0 481.0C470.7 481.0 470.0 480.8 470.0 479.0C470.0 477.1 470.7 477.0 484.5 477.0C498.3 477.0 499.0 477.1 499.0 479.0C499.0 480.8 498.3 481.0 492.5 481.0L486.0 481.0L486.0 498.0C486.0 514.3 485.9 515.0 484.0 515.0C482.1 515.0 482.0 514.3 482.0 498.0ZM507.0 495.9L507.0 476.7L516.3 477.2C526.4 477.7 529.8 479.1 531.8 483.6C534.5 489.4 531.9 495.9 525.8 498.4C523.0 499.6 522.9 499.7 524.8 502.1C525.8 503.4 528.3 506.9 530.4 509.8C534.1 514.9 534.1 515.0 531.7 515.0C529.8 515.0 528.1 513.3 523.9 507.5C518.8 500.3 518.4 500.0 514.5 500.0L510.5 500.0L510.8 507.5C511.1 514.5 511.0 515.0 509.1 515.0C507.0 515.0 507.0 514.6 507.0 495.9ZM543.0 496.0L543.0 476.9L554.8 477.2C564.4 477.4 566.5 477.8 566.5 479.0C566.5 480.2 564.6 480.6 556.8 480.8L547.0 481.1L547.0 487.5L547.0 494.0L556.0 494.0C564.3 494.0 565.0 494.1 565.0 496.0C565.0 497.9 564.3 498.0 556.0 498.0L547.0 498.0L547.0 505.0L547.0 512.0L557.0 512.0C565.2 512.0 567.0 512.3 567.0 513.5C567.0 514.8 565.0 515.0 555.0 515.0L543.0 515.0L543.0 496.0ZM618.6 496.3C618.6 479.5 618.8 477.5 620.3 477.2C622.2 476.8 622.2 476.8 622.0 486.8L621.9 494.0L632.9 494.0L644.0 494.0L644.0 485.5C644.0 477.7 644.2 477.0 646.0 477.0C647.9 477.0 648.0 477.7 648.0 496.0C648.0 514.3 647.9 515.0 646.0 515.0C644.2 515.0 644.0 514.3 644.0 506.5L644.0 498.0L633.0 498.0L622.0 498.0L622.0 506.5C622.0 513.9 621.8 515.0 620.2 515.0C618.6 515.0 618.5 513.5 618.6 496.3ZM216.7 500.6C213.6 492.5 208.5 482.1 207.9 482.7C207.0 483.7 200.0 500.1 200.0 501.2C200.0 501.6 203.9 502.0 208.6 502.0C215.4 502.0 217.1 501.7 216.7 500.6ZM333.7 500.8C328.5 488.0 325.6 482.0 325.0 482.7C324.1 483.7 317.0 500.0 317.0 501.2C317.0 501.6 320.9 502.0 325.6 502.0C332.1 502.0 334.1 501.7 333.7 500.8ZM143.3 495.1C146.5 493.8 148.4 489.2 147.1 485.7C145.8 482.3 142.5 481.0 134.9 481.0L129.0 481.0L129.0 488.5L129.0 496.0L134.9 496.0C138.2 496.0 142.0 495.6 143.3 495.1ZM526.5 493.5C529.9 490.2 529.8 485.8 526.4 483.1C524.3 481.5 522.3 481.0 517.4 481.0L511.0 481.0L511.0 488.5L511.0 496.0L517.5 496.0C523.2 496.0 524.4 495.7 526.5 493.5ZM515.7 470.8C511.9 465.6 511.7 465.0 513.7 465.0C514.7 465.0 516.5 466.4 517.6 468.1L519.8 471.2L522.1 468.1C524.6 464.7 528.9 463.6 527.1 466.8C525.4 469.8 521.0 474.0 519.5 474.0C518.7 474.0 517.0 472.5 515.7 470.8ZM125.0 417.9L125.0 385.9L128.2 386.2L131.5 386.5L131.8 400.3L132.1 414.1L146.7 400.1C160.3 386.9 161.6 386.0 165.2 386.0C167.3 386.0 169.0 386.2 169.0 386.4C169.0 386.6 162.1 393.5 153.8 401.8L138.5 416.9L155.0 433.5L171.5 450.0L166.9 450.0C162.4 450.0 162.4 449.9 147.5 434.9L132.5 419.8L132.2 434.9L131.9 450.0L128.5 450.0L125.0 450.0L125.0 417.9ZM200.0 449.1C186.5 444.7 179.0 434.8 178.2 420.3C177.6 409.7 180.2 402.0 186.7 395.4C193.3 388.6 198.6 386.5 209.5 386.5C219.9 386.5 225.7 388.7 232.0 395.0C238.4 401.4 240.5 407.1 240.5 418.0C240.5 429.0 238.4 434.6 231.9 441.1C225.7 447.3 220.8 449.3 211.0 449.7C206.3 449.8 201.4 449.6 200.0 449.1ZM257.0 417.9L257.0 385.9L261.6 386.2L266.1 386.5L277.7 413.2C284.1 427.9 289.6 439.7 290.0 439.5C290.3 439.3 295.8 427.1 302.1 412.5L313.5 385.9L318.0 386.2L322.5 386.5L322.8 418.2L323.0 450.0L319.5 450.0L316.0 450.0L316.0 423.2L316.0 396.5L312.1 405.0C310.0 409.7 304.8 421.7 300.4 431.8C292.6 449.9 292.5 450.1 289.6 449.8C286.7 449.5 286.2 448.5 275.1 423.0L263.5 396.5L263.2 423.3L263.0 450.0L260.0 450.0L257.0 450.0L257.0 417.9ZM343.2 418.2L343.5 386.5L356.5 386.6C363.8 386.6 371.1 387.2 373.2 387.9C383.7 391.4 388.8 402.5 384.5 412.7C380.8 421.5 375.4 424.2 360.2 424.8L349.0 425.3L349.0 437.6L349.0 450.0L346.0 450.0L343.0 450.0L343.2 418.2ZM400.0 417.9L400.0 385.9L403.2 386.2L406.5 386.5L406.8 415.2L407.0 444.0L422.0 444.0L437.0 444.0L437.0 447.0L437.0 450.0L418.5 450.0L400.0 450.0L400.0 417.9ZM449.5 448.7C449.2 448.0 449.1 433.8 449.2 417.0L449.5 386.5L469.2 386.2L489.0 386.0L489.0 389.0L489.0 392.0L472.8 392.2L456.5 392.5L456.2 403.8L455.9 415.1L469.2 415.0C487.4 414.8 486.0 414.5 486.0 418.0L486.0 421.0L471.0 421.0L456.0 421.0L456.0 432.5L456.0 444.0L472.5 444.0L489.0 444.0L489.0 447.0L489.0 450.0L469.5 450.0C454.7 450.0 449.8 449.7 449.5 448.7ZM519.9 424.8C519.8 410.9 519.7 398.0 519.6 396.1L519.5 392.8L509.0 392.6L498.5 392.5L498.5 389.5L498.5 386.5L522.8 386.2L547.1 386.0L546.8 389.2L546.5 392.5L536.2 392.5L526.0 392.5L526.0 421.2L526.0 450.0L523.0 450.0L520.0 450.0L519.9 424.8ZM560.0 418.1L560.0 386.0L563.8 386.0C567.5 386.0 567.9 386.3 573.3 394.2C576.4 398.8 584.7 410.8 591.9 420.9L605.0 439.3L605.2 412.9L605.5 386.5L608.5 386.5L611.5 386.5L611.8 418.2L612.0 450.0L608.3 450.0C604.5 450.0 604.5 450.0 590.8 430.2C583.2 419.4 574.8 407.4 572.0 403.6L567.0 396.6L566.8 423.1L566.5 449.5L563.2 449.8L560.0 450.1L560.0 418.1ZM631.8 419.8C631.6 403.1 631.7 388.7 631.9 387.8C632.1 386.6 633.2 386.0 635.1 386.0L638.0 386.0L638.0 418.0L638.0 450.0L635.0 450.0L632.1 450.0L631.8 419.8ZM220.8 441.4C229.5 437.1 234.2 428.9 234.2 418.4C234.3 402.5 222.2 390.9 207.0 392.3C200.5 392.9 196.9 394.5 192.1 399.0C185.3 405.5 182.7 417.6 186.0 427.4C187.6 432.5 194.4 439.8 199.5 442.1C205.6 444.9 214.4 444.6 220.8 441.4ZM371.7 417.1C376.6 414.8 379.0 410.9 379.0 405.0C379.0 396.0 374.0 393.0 359.0 393.0L349.0 393.0L349.0 406.0L349.0 419.0L358.2 419.0C365.2 419.0 368.6 418.5 371.7 417.1ZM632.6 380.3C632.4 380.0 634.0 377.0 636.2 373.4C640.0 367.3 640.4 367.0 644.2 367.0L648.1 367.0L643.3 373.2C640.7 376.7 638.5 379.6 638.4 379.8C638.1 380.4 633.1 380.8 632.6 380.3Z"/></svg>
+      <p>Pokrývačství, tesařství a klempířství ze Smidar. Na střechách od roku 2000.</p>
+    </div>
+    <div class="pata-sloupec">
+      <h3><i class="tvar pul" style="background:var(--oranz)"></i>Kontakt</h3>
+      <a class="pata-tel" href="tel:+420723411510">723 411 510</a>
+      <a href="mailto:lada.drobny@seznam.cz">lada.drobny@seznam.cz</a>
+      <a href="mailto:filip.strechy@gmail.com">filip.strechy@gmail.com</a>
+      <span>J. A. Komenského 343<br>503 53 Smidary</span>
+    </div>
+    <div class="pata-sloupec">
+      <h3><i class="tvar troj" style="background:var(--salvej)"></i>Fakturační údaje</h3>
+      <span><b>Ladislav Drobný</b><br>IČO 65722370</span>
+      <span><b>Filip Drobný</b><br>IČO 02055821</span>
+      <span class="tlumene">Fyzické osoby zapsané v živnostenském rejstříku</span>
+    </div>
+    <div class="pata-sloupec">
+      <h3><i class="tvar ctvrt" style="background:var(--krem)"></i>Na webu</h3>
+      <a href="#remesla">Co děláme</a>
+      <a href="#prace">Naše práce</a>
+      <a href="#kolegove">Hledáme kolegy</a>
+      <span class="soc"><a href="https://www.facebook.com/Kompletni.realizace.strech/" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/kompletni_realizace_strech/" target="_blank" rel="noopener">Instagram</a></span>
+    </div>
+  </div>
+  <div class="pas-tasek" aria-hidden="true"></div>
+  <div class="wrap pata-spodek">
+    <span>© 2026 Kompletní realizace střech, Smidary</span>
+    <a href="#" class="nahoru">Zpět nahoru<i class="tvar pul" style="background:var(--oranz)"></i></a>
+  </div>
+</footer>
+
+<a class="btn tel-btn volat" href="tel:+420723411510"><span class="ikona" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.6 3.5 9 6.9a1.5 1.5 0 0 1-.2 1.9L7.6 10a12 12 0 0 0 6.4 6.4l1.2-1.2a1.5 1.5 0 0 1 1.9-.2l3.4 2.4a1.5 1.5 0 0 1 .3 2.2l-1 1.2a3.5 3.5 0 0 1-3.6 1A18 18 0 0 1 2.2 8a3.5 3.5 0 0 1 1-3.6l1.2-1a1.5 1.5 0 0 1 2.2.1z"/></svg></span>Zavolat 723 411 510</a>
+
+<dialog id="nahled" aria-label="Zvětšená fotka">
+  <img src="" alt="">
+  <p><span></span><button type="button" id="zavrit">Zavřít</button></p>
+</dialog>
+
+<script>
+  // Střecha z tašek: řady se pokládají od hřebene dolů, jako na stavbě
+  // Plakátový vzor přes celou levou půlku: půlkruhy jako tašky, pokládané od hřebene dolů
+  const vzor = document.getElementById('vzor');
+  const tasky = document.getElementById('tasky');
+  const hash = (r, c) => { let h = (r * 73856093) ^ (c * 19349663); h = (h ^ (h >>> 13)) * 1274126177; return ((h ^ (h >>> 16)) >>> 0) / 4294967295; };
+  function poloz() {
+    const w = vzor.clientWidth, h = vzor.clientHeight;
+    const cols = Math.max(4, Math.round(w / 120));
+    const cell = w / cols;
+    const rows = Math.ceil(h / cell);
+    vzor.style.setProperty('--cols', cols);
+    vzor.style.setProperty('--cell', cell + 'px');
+    tasky.textContent = '';
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const t = document.createElement('span');
+        t.className = 'taska p';
+        const i = document.createElement('i');
+        const x = hash(r, c);
+        const barva = x < .11 ? 'var(--oranz)' : x < .15 ? 'var(--ink)' : ((r + c) % 2 ? 'var(--zelena)' : 'var(--salvej)');
+        i.style.setProperty('--r', (r * 3 + c + ((r + c) % 2) * 2) % 4);
+        i.style.setProperty('--c', barva);
+        i.style.setProperty('--d', (r * 60 + Math.abs(c - cols / 2) * 25) + 'ms');
+        t.appendChild(i);
+        tasky.appendChild(t);
+      }
+    }
+  }
+  poloz();
+  let sirka = vzor.clientWidth;
+  new ResizeObserver(() => { if (Math.abs(vzor.clientWidth - sirka) > 40) { sirka = vzor.clientWidth; poloz(); } }).observe(vzor);
+  // Taška se otočí o čtvrt otáčky: myší najetím, na dotyk klepnutím
+  const otoc = el => { const i = el.firstChild; i.style.setProperty('--r', (+i.style.getPropertyValue('--r') || 0) + 1); };
+  const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+  tasky.addEventListener(fine ? 'pointerover' : 'pointerdown', e => { const t = e.target.closest('.taska'); if (t) otoc(t); });
+  requestAnimationFrame(() => requestAnimationFrame(() => { vzor.classList.add('ready'); document.querySelector('.plakat').classList.add('ready'); }));
+
+  // Odhalení při scrollu s odstupem 60 ms
+  const io = new IntersectionObserver(entries => {
+    let n = 0;
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.style.transitionDelay = (n++ * 60) + 'ms';
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+    });
+  }, { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+  // Náhled fotek
+  const dlg = document.getElementById('nahled');
+  const dImg = dlg.querySelector('img'), dTxt = dlg.querySelector('span');
+  document.querySelectorAll('.galerie figure').forEach(f => {
+    f.querySelector('button').addEventListener('click', () => {
+      const im = f.querySelector('img');
+      dImg.src = im.src; dImg.alt = im.alt; dTxt.textContent = f.querySelector('figcaption').textContent;
+      dlg.showModal();
+    });
+  });
+  document.getElementById('zavrit').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+</script>
+</body>
+</html>
